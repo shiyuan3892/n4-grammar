@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<meta name="theme-color" content="#0e6b5f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="N4语法">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e6b5f'/%3E%3Ctext x='32' y='42' font-size='26' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23fff'%3EN4%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%230e6b5f'/%3E%3Ctext x='90' y='115' font-size='72' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23fff'%3EN4%3C/text%3E%3C/svg%3E">
+<title>JLPT N4 语法速查 · 162 个语法点 · 交互复习</title>
+<style>
+:root{
+  --bg:#f4f0e7; --paper:#fffdf8; --ink:#222726; --ink2:#5b625f; --ink3:#8a908d;
+  --line:#e2dbcb; --line2:#efe9dc;
+  --teal:#0e6b5f; --teal2:#12897a; --teal-bg:#e3f1ec;
+  --red:#bb3b28; --red-bg:#fbe8e2;
+  --blue:#2f5d8c; --blue-bg:#e6eef7;
+  --amber:#9a6a12; --amber-bg:#fbf0d5;
+  --shadow:0 1px 2px rgba(40,35,25,.05), 0 8px 24px -12px rgba(40,35,25,.18);
+  --jp:"Yu Gothic UI","Yu Gothic","Noto Sans JP","Hiragino Sans","Meiryo",sans-serif;
+  --cn:"Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--cn);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;z-index:0;
+  background:radial-gradient(1200px 500px at 15% -10%,#fff 0%,transparent 60%),radial-gradient(900px 400px at 95% 0%,#f7f3ea 0%,transparent 55%)}
+a{color:var(--teal);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+::selection{background:#cfe8de}
+
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,253,248,.87);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1360px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#12897a,#0b5d52);color:#fff;display:grid;place-items:center;font-family:var(--jp);font-weight:700;font-size:17px;letter-spacing:-1px;box-shadow:0 4px 10px -3px rgba(14,107,95,.5);flex:none}
+.brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.brand h1 span{font-weight:400;color:var(--ink3);font-size:12px;margin-left:6px;letter-spacing:0}
+.progress-wrap{flex:1;display:flex;align-items:center;gap:10px;max-width:380px;min-width:110px}
+.bar{flex:1;height:7px;border-radius:6px;background:#e7e0d0;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#12897a,#29b39c);transition:width .35s ease}
+.progress-wrap b{font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.top-actions{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink2);border-radius:9px;padding:7px 13px;font-size:13px;display:inline-flex;align-items:center;gap:6px;transition:.16s;white-space:nowrap}
+.btn:hover{border-color:#cfc6b2;color:var(--ink);transform:translateY(-1px)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.primary:hover{background:var(--teal2)}
+.btn.ghost{background:transparent}
+.btn.on{background:var(--teal-bg);border-color:#bfe0d3;color:var(--teal)}
+
+/* 布局 */
+.shell{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:0 22px 80px;display:grid;grid-template-columns:244px minmax(0,1fr);gap:34px;align-items:start}
+aside{position:sticky;top:74px;max-height:calc(100vh - 92px);display:flex;flex-direction:column;gap:12px;padding:22px 0 0}
+.search{position:relative}
+.search input{width:100%;padding:10px 34px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:13.5px;color:var(--ink);outline:none;transition:.18s}
+.search input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(18,137,122,.12)}
+.search .ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--ink3);font-size:15px}
+.search kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:10.5px;color:var(--ink3);border:1px solid var(--line);border-radius:4px;padding:1px 5px;background:#faf7f0;font-family:inherit}
+nav{overflow:auto;padding-right:4px}
+nav::-webkit-scrollbar{width:6px}nav::-webkit-scrollbar-thumb{background:#d9d1c0;border-radius:6px}
+.nav-h{font-size:11px;letter-spacing:1.4px;color:var(--ink3);margin:2px 0 6px 10px;font-weight:600}
+.nav-item{display:flex;align-items:flex-start;gap:9px;padding:6px 10px;border-radius:8px;color:var(--ink2);font-size:13px;line-height:1.35;border-left:2px solid transparent;transition:.14s}
+.nav-item:hover{background:#f0ebdf;color:var(--ink)}
+.nav-item .no{font-family:var(--jp);font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums;width:17px;flex:none;padding-top:1px}
+.nav-item .nav-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-item .cnt{font-size:10.5px;color:var(--ink3);background:#eee8da;border-radius:20px;padding:0 6px;min-width:22px;text-align:center;font-variant-numeric:tabular-nums;flex:none;margin-top:1px}
+.nav-item.on{background:var(--teal-bg);color:var(--teal);border-left-color:var(--teal);font-weight:600}
+.nav-item.on .no,.nav-item.on .cnt{color:var(--teal)}
+.nav-sub{display:block;font-size:10.5px;color:var(--ink3);font-weight:400;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-tools{display:flex;flex-direction:column;gap:7px;border-top:1px dashed var(--line);padding-top:12px}
+.side-tools .btn{justify-content:flex-start;font-size:12.5px}
+.side-note{font-size:11px;color:var(--ink3);line-height:1.65}
+.side-note b{color:var(--red)}
+main{min-width:0;padding-top:22px}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0d5d53 0%,#0f6f62 55%,#12897a 100%);border-radius:18px;color:#eaf6f2;padding:30px 34px;box-shadow:0 18px 40px -24px rgba(9,60,52,.7)}
+.hero::after{content:"文法";position:absolute;right:-10px;bottom:-38px;font-family:var(--jp);font-size:150px;font-weight:700;color:rgba(255,255,255,.06);letter-spacing:-6px;pointer-events:none}
+.hero .kicker{font-size:11.5px;letter-spacing:2.2px;opacity:.75}
+.hero h2{margin:6px 0 4px;font-size:27px;letter-spacing:.5px;font-weight:700}
+.hero .jp{font-family:var(--jp);font-size:13.5px;opacity:.85;letter-spacing:.6px}
+.hero p{margin:14px 0 0;font-size:13.5px;line-height:1.85;max-width:760px;opacity:.92}
+.hero p b{color:#fff;font-weight:700}
+.hero-stats{display:flex;gap:26px;margin-top:22px;flex-wrap:wrap}
+.hs b{display:block;font-family:var(--jp);font-size:25px;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums}
+.hs span{font-size:11.5px;opacity:.72;letter-spacing:.4px}
+.hero-hint{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:11.5px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.09);padding:3px 10px;border-radius:20px;color:#eaf6f2}
+.chip kbd{font-family:inherit;border:1px solid rgba(255,255,255,.4);border-radius:3px;padding:0 4px;font-size:10.5px;margin:0 2px}
+
+/* 面板 / 活用表 */
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-top:22px}
+.panel-h{display:flex;align-items:center;gap:10px;padding:15px 20px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.panel-h h3{margin:0;font-size:15px;font-weight:700}
+.panel-h .tag{font-size:10.5px;color:var(--teal);background:var(--teal-bg);border-radius:5px;padding:2px 7px;letter-spacing:.4px}
+.panel-h .hint{margin-left:auto;font-size:11.5px;color:var(--ink3)}
+.panel-b{padding:18px 20px 20px;overflow:auto}
+table.conj{display:none}
+/* 不用 <table>：改用 CSS Grid，避免 Chromium 在超高视口下的表格布局异常 */
+.conj-grid{width:100%;font-size:11.8px;min-width:1040px}
+.cg-row{display:grid;grid-template-columns:76px repeat(12,minmax(0,1fr));border-bottom:1px solid var(--line2);align-items:stretch}
+.cg-row:last-child{border-bottom:0}
+.cg-row:hover .cg-cell{background:#faf7ef}
+.cg-cell{padding:7px 8px;white-space:nowrap;font-family:var(--jp);min-width:0;overflow:hidden;text-overflow:ellipsis}
+.cg-head .cg-cell{font-size:10.5px;color:var(--ink3);font-weight:600;letter-spacing:.2px;border-bottom:1px solid var(--line);background:var(--paper);font-family:var(--cn);position:sticky;top:0;z-index:2;white-space:normal;line-height:1.3;padding:7px 5px}
+.cg-cell.cg-name{font-weight:700;color:var(--ink);font-size:12.6px;display:flex;align-items:baseline;gap:3px}
+.cg-cell.cg-name small{font-size:9px;color:var(--ink3);font-weight:400}
+.cg-cell.cg-form{color:var(--teal);font-weight:600}
+.cg-cell.cg-form.first{color:var(--ink)}
+@media (max-width:720px){
+  /* 活用表：手机上改为可横向滑动，保留完整 12 列（不压缩成省略号） */
+  .conj-grid{min-width:790px}
+  .cg-row{grid-template-columns:62px repeat(12,minmax(60px,1fr))}
+  .cg-cell{padding:7px 5px;font-size:12px}
+  .cg-head .cg-cell{font-size:10px;letter-spacing:0;padding:6px 4px}
+  .cg-cell.cg-name{font-size:13px}
+  .cg-cell.cg-name small{display:none}
+  #conj .panel-b{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #conj .panel-b::after{content:"← 左右滑动查看全部 12 种形 →";display:block;text-align:center;font-size:11px;color:var(--ink3);padding-top:8px}
+  #conj .panel-h .hint{display:block;margin-left:0;width:100%;margin-top:2px;font-size:11px}
+}
+.legend{font-size:11.5px;color:var(--ink3);margin-top:10px;line-height:1.75}
+.legend b{color:var(--ink2)}
+.irr{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:14px}
+.irr div{border:1px dashed var(--line);border-radius:9px;padding:9px 12px;font-size:12.6px;background:#fcfaf4;font-family:var(--jp);line-height:1.75}
+.irr b{color:var(--red)}
+
+/* 工具条 */
+.toolbar{display:flex;align-items:center;gap:10px;margin:26px 0 12px;flex-wrap:wrap}
+.toolbar h2{margin:0;font-size:17px;font-weight:700;letter-spacing:.2px}
+.toolbar .sub{font-size:12px;color:var(--ink3)}
+.toolbar .seg{margin-left:auto}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;background:transparent;padding:6px 11px;font-size:12px;color:var(--ink2)}
+.seg button.on{background:var(--teal);color:#fff}
+
+/* 章节 */
+.chapter{margin-top:30px;scroll-margin-top:80px}
+.ch-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:10px}
+.ch-no{font-family:var(--jp);font-size:30px;font-weight:700;color:#d8cfba;line-height:1;letter-spacing:-1px;padding-top:3px;font-variant-numeric:tabular-nums}
+.ch-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ch-title h2{margin:0;font-size:19px;font-weight:700;letter-spacing:.2px}
+.ch-count{font-size:11px;color:var(--ink3);background:#eee8da;border-radius:20px;padding:1px 9px}
+.ch-sub{color:var(--ink2);font-size:12.8px;margin-top:2px}
+.ch-intro{margin:10px 0 0;font-size:13px;color:var(--ink2);line-height:1.85;background:#faf7ef;border-left:3px solid #d8cfba;border-radius:0 9px 9px 0;padding:10px 14px}
+.tips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.tips span{font-size:11.8px;color:var(--amber);background:var(--amber-bg);border-radius:6px;padding:4px 9px;line-height:1.55;max-width:100%}
+.tips span::before{content:"●";font-size:7px;vertical-align:2px;margin-right:5px;opacity:.7}
+
+/* 卡片 */
+.cards{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 1px rgba(40,35,25,.03);transition:border-color .18s, box-shadow .18s;position:relative;overflow:hidden}
+.card:hover{border-color:#d3c9b5;box-shadow:0 6px 18px -14px rgba(40,35,25,.5)}
+.card.ok{border-color:#bfe0d3}
+.card.ok::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#3fae8f}
+.card-top{display:flex;align-items:flex-start;gap:12px;padding:13px 16px 12px;cursor:pointer;user-select:none}
+.ck{flex:none;margin-top:3px}
+.ck input{appearance:none;width:19px;height:19px;border:1.6px solid #cfc5b0;border-radius:6px;background:#fff;cursor:pointer;position:relative;transition:.15s;display:block}
+.ck input:hover{border-color:var(--teal2)}
+.ck input:checked{background:var(--teal);border-color:var(--teal)}
+.ck input:checked::after{content:"";position:absolute;left:5.5px;top:1.5px;width:5px;height:10px;border:2px solid #fff;border-top:0;border-left:0;transform:rotate(42deg)}
+.card-main{flex:1;min-width:0}
+.p-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pattern{font-family:var(--jp);font-size:18.5px;font-weight:700;color:var(--ink);letter-spacing:.2px;line-height:1.35}
+.star{font-size:10px;font-weight:700;color:#fff;background:var(--red);border-radius:4px;padding:1px 5px;letter-spacing:.5px;flex:none;transform:translateY(-1px)}
+.lv{font-size:10px;color:var(--ink3);border:1px solid var(--line);border-radius:4px;padding:1px 5px;flex:none}
+.meaning{font-size:13.5px;color:var(--ink2);margin-top:3px}
+.caret{margin-left:auto;color:#c3baa7;font-size:12px;transition:transform .2s;flex:none;padding-top:4px}
+.card.open .caret{transform:rotate(90deg)}
+.card-body{display:none;padding:0 16px 14px 47px;border-top:1px solid var(--line2);margin-top:0;padding-top:12px}
+.card.open .card-body{display:block}
+.form{display:flex;gap:8px;align-items:baseline;font-size:12.5px}
+.form .k{flex:none;color:#fff;background:#9aa39f;border-radius:4px;font-size:10.5px;padding:1px 6px;letter-spacing:.5px;transform:translateY(-1px)}
+.form .v{font-family:var(--jp);color:var(--blue);line-height:1.65}
+.exs{margin-top:9px;display:flex;flex-direction:column;gap:6px}
+.ex{display:flex;gap:9px;background:#faf7ef;border:1px solid #f0eadb;border-radius:8px;padding:7px 11px}
+.ex .n{flex:none;font-size:10.5px;color:var(--ink3);padding-top:3px;font-family:var(--jp)}
+.ex .jp{font-family:var(--jp);font-size:14.5px;line-height:1.85;color:#1d2321}
+.ex .jp b{color:var(--red);font-weight:700;background:linear-gradient(transparent 72%,#f8d9cf 0)}
+.ex .zh{font-size:12.3px;color:var(--ink2);margin-top:1px;line-height:1.65}
+.note{margin-top:8px;font-size:12.2px;color:var(--ink2);display:flex;gap:7px;line-height:1.7}
+.note::before{content:"注";flex:none;font-size:9.5px;color:#fff;background:#b0a894;border-radius:3px;height:15px;width:15px;display:grid;place-items:center;margin-top:3px}
+body.hide-zh .zh,body.hide-zh .meaning{filter:blur(4px);user-select:none;transition:filter .2s}
+body.hide-zh .card:hover .zh,body.hide-zh .card:hover .meaning{filter:none}
+body.hide-zh .ex .zh:hover{filter:none}
+.hidden{display:none !important}
+ruby rt{font-size:.52em;color:var(--ink3);font-weight:400;font-family:var(--cn)}
+
+/* 速查索引（打印用） */
+.idx-wrap{columns:2;column-gap:26px;padding:6px 20px 20px}
+.idx-group{break-inside:avoid;margin-bottom:14px}
+.idx-group h4{margin:0 0 6px;font-size:12px;color:var(--teal);letter-spacing:.6px}
+.idx-group a{display:block;font-family:var(--jp);font-size:12.5px;padding:2px 0;color:var(--ink2);border-bottom:1px dotted #eee6d6}
+.idx-group a i{font-style:normal;color:var(--ink3);font-size:11px;font-family:var(--cn);margin-left:6px}
+
+/* 复习区 */
+.review{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:18px;scroll-margin-top:82px}
+.rbox{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px 20px;display:flex;flex-direction:column;min-height:330px}
+#flash,#quiz{scroll-margin-top:70px}
+
+/* 手机底部标签栏（桌面隐藏） */
+.tabbar{display:none}
+.rbox-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.rbox-h h3{margin:0;font-size:15px}
+.rbox-h .tag{margin-left:auto;font-size:11px;color:var(--ink3)}
+.fc-stage{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px dashed var(--line);border-radius:11px;padding:22px 18px;background:#fcfaf4;min-height:180px}
+.fc-q{font-family:var(--jp);font-size:25px;font-weight:700;color:var(--ink);line-height:1.4}
+.fc-f{font-family:var(--jp);font-size:12.5px;color:var(--blue);margin-top:10px}
+.fc-a{margin-top:14px;font-size:13px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:12px;display:none;line-height:1.8;text-align:left;width:100%}
+.fc-a.show{display:block}
+.fc-a .j{font-family:var(--jp);color:#1d2321;font-size:13.5px}
+.fc-a .z{font-size:12px;color:var(--ink3)}
+.fc-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.fc-actions .btn{flex:1;justify-content:center;min-width:88px}
+.qz-head{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink3);margin-bottom:8px}
+.qz-head .bar{height:5px}
+.qz-q{font-family:var(--jp);font-size:17px;line-height:1.9;margin:6px 0 14px;min-height:58px}
+.qz-q u{text-decoration:none;border-bottom:2px solid var(--red);padding:0 18px}
+.qz-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qz-opt{border:1px solid var(--line);background:#fcfaf4;border-radius:8px;padding:8px 12px;font-family:var(--jp);font-size:14px;text-align:left;transition:.14s;color:var(--ink)}
+.qz-opt:hover:not(:disabled){border-color:var(--teal);background:#f2faf7}
+.qz-opt:disabled{cursor:default;opacity:.85}
+.qz-opt.right{background:var(--teal-bg);border-color:var(--teal);color:var(--teal);font-weight:700;opacity:1}
+.qz-opt.wrong{background:var(--red-bg);border-color:var(--red);color:var(--red);text-decoration:line-through}
+.qz-fb{margin-top:12px;font-size:12.5px;border-radius:9px;padding:10px 12px;display:none;line-height:1.7;background:#faf7ef;border:1px solid var(--line)}
+.qz-fb.show{display:block}
+.qz-fb .z{color:var(--ink2)}
+.qz-fb .e{color:var(--teal);margin-top:3px}
+.qz-foot{display:flex;gap:8px;margin-top:auto;padding-top:14px}
+.qz-foot .btn:last-child{margin-left:auto}
+
+/* 页脚 / toast */
+footer{position:relative;z-index:1;max-width:1360px;margin:40px auto 0;padding:26px 22px 50px;border-top:1px solid var(--line);color:var(--ink3);font-size:12px;line-height:1.9}
+footer b{color:var(--ink2)}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#222a28;color:#f2f6f4;font-size:13px;padding:9px 18px;border-radius:30px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 10px 30px -8px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.no-result{padding:44px;text-align:center;color:var(--ink3);font-size:14px;display:none}
+
+/* 响应式 */
+@media (max-width:1080px){
+  .shell{grid-template-columns:1fr;gap:0}
+  aside{position:static;max-height:none;padding-top:14px}
+  nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+  .nav-h,.nav-sub,.side-tools,.side-note{display:none}
+  .nav-item{flex:none;border-left:0;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;white-space:nowrap}
+  .nav-item.on{border-bottom-color:var(--teal)}
+  .review{grid-template-columns:1fr}
+  main{padding-top:6px}
+}
+@media (max-width:720px){
+  html{scroll-padding-top:64px}
+  body{padding-bottom:calc(62px + env(safe-area-inset-bottom));font-size:15px}
+  .topbar-in{padding:8px 14px;gap:10px;flex-wrap:wrap}
+  .brand h1{font-size:14px}
+  .brand h1 span{display:none}
+  .logo{width:34px;height:34px;font-size:15px}
+  .progress-wrap{order:3;width:100%;max-width:none;gap:8px}
+  .top-actions{order:2;margin-left:auto;gap:6px}
+  .top-actions .btn{padding:9px 12px;min-height:42px;font-size:13px;border-radius:10px}
+  .top-actions .btn .lbl{display:none}
+  .top-actions .btn#btnReview{display:none}
+  .hero{padding:20px 18px;border-radius:14px}
+  .hero h2{font-size:20px}
+  .hero .jp{font-size:12px;margin-top:2px}
+  .hero p{font-size:13px;line-height:1.75}
+  .hero-stats{gap:18px;margin-top:16px}
+  .hs b{font-size:21px}
+  .hs span{font-size:10.5px}
+  .hero-hint{display:none}
+  .hero::after{font-size:90px;bottom:-24px}
+  .shell{padding:0 12px 20px}
+  aside{padding-top:10px;gap:8px}
+  nav{display:none}
+  .side-tools{display:flex;flex-direction:row;overflow-x:auto;gap:6px;border-top:0;padding-top:2px;padding-bottom:2px}
+  .side-tools .btn{flex:none;font-size:12px;padding:8px 11px;min-height:38px}
+  .side-tools .btn:last-child{display:none}
+  .side-note{display:none}
+  main{padding-top:4px}
+  .card-body{padding:10px 13px 13px 13px;border-top:1px solid var(--line2)}
+  .card-top{padding:12px 13px 11px;gap:10px}
+  .p-line{gap:7px}
+  .pattern{font-size:17px;flex-basis:100%}
+  .p-line .star,.p-line .lv{transform:none}
+  .caret{position:absolute;right:10px;top:14px;font-size:11px}
+  .card-top{position:relative;padding-right:28px}
+  .meaning{font-size:13px}
+  .ex .jp{font-size:13.5px}
+  .ex{padding:8px 10px}
+  .form{font-size:12px}
+  .note{font-size:12.2px}
+  .ch-no{font-size:22px}
+  .ch-intro{font-size:12.5px;padding:9px 12px}
+  .tips span{font-size:11.5px}
+  .toolbar{margin:20px 0 10px;gap:8px}
+  .toolbar h2{font-size:16px}
+  .toolbar .sub{font-size:11.5px;width:100%}
+  .seg{width:100%;margin-left:0}
+  .seg button{flex:1;padding:9px 0;font-size:12.5px}
+  .panel-h{padding:13px 14px}
+  .panel-h .hint{display:none}
+  .panel-b{padding:12px 12px 14px}
+  .idx-wrap{columns:1;padding:4px 14px 16px}
+  .review{grid-template-columns:1fr;gap:14px;margin-top:26px}
+  .rbox{padding:16px;min-height:0}
+  .fc-q{font-size:22px}
+  .fc-actions .btn{min-height:44px;font-size:13.5px}
+  .qz-opt{min-height:46px;font-size:14.5px}
+  .qz-q{font-size:16px;min-height:0}
+  .qz-foot .btn{min-height:44px}
+  .top-actions .btn:active,.btn:active{transform:scale(.97)}
+  footer{padding:20px 14px 26px;font-size:11.5px}
+  .foot-grid{grid-template-columns:1fr;gap:14px}
+  .foot-grid>div:nth-child(2){display:none}
+  /* 底部导航 */
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;
+    background:rgba(255,253,248,.96);backdrop-filter:blur(16px) saturate(1.5);
+    border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));
+    box-shadow:0 -6px 24px -18px rgba(0,0,0,.4)}
+  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    padding:6px 2px;border-radius:10px;color:var(--ink3);font-size:10.5px;line-height:1.2;text-decoration:none;min-height:52px}
+  .tabbar a .ic{font-size:19px;line-height:1;font-family:var(--jp)}
+  .tabbar a:active,.tabbar a.on{color:var(--teal);background:var(--teal-bg)}
+  .tabbar a b{font-weight:600}
+}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;font-size:10.5pt}
+  body::before,.topbar,aside,.hero,.toolbar,.review,footer,.ch-intro,.tips,.idx-wrap,.toast,.caret,.tabbar{display:none !important}
+  .shell{display:block;padding:0;max-width:none}
+  .panel,.card{box-shadow:none;break-inside:avoid;border-color:#ddd}
+  .chapter{break-before:auto;margin-top:12pt}
+  .card-top{padding:5pt 7pt 3pt}
+  .card-body{display:block !important;padding:0 7pt 6pt 28pt;border-top:0;padding-top:2pt}
+  .pattern{font-size:12pt}
+  .ex{background:#fafafa;border-color:#eee;padding:3pt 6pt}
+  .ex .jp{font-size:10.5pt}
+  .note,.form{font-size:9pt}
+  ruby rt{color:#666}
+  a{color:#000}
+  .conj-grid{min-width:0;font-size:7.9pt}
+  .cg-row{grid-template-columns:56px repeat(12,minmax(0,1fr))}
+  .cg-cell{padding:2.6pt 1.5pt;font-size:7.9pt}
+  .cg-head .cg-cell{position:static;font-size:7.1pt;padding:2pt 1pt}
+  .cg-cell.cg-name{font-size:8.6pt}
+  .cg-cell.cg-name small{font-size:6pt}
+  .cg-row:hover .cg-cell{background:transparent}
+  .cg-row{break-inside:avoid}
+  .panel,.card,.chapter{break-inside:auto}
+}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="logo">N4</div>
+      <h1>N4 语法速查<span id="brandSub">162 个语法点 · 10 章</span></h1>
+    </div>
+    <div class="progress-wrap" title="已勾选「已掌握」的比例">
+      <div class="bar"><i id="barFill"></i></div>
+      <b id="barText">0 / 162</b>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="btnZh" title="遮住中文，做“看日文说意思”的回忆练习">👁 <span class="lbl">遮中文</span></button>
+      <button class="btn" id="btnFuri" title="给例句汉字加假名（未收录的字不注音）">あ <span class="lbl">注音</span></button>
+      <button class="btn" id="btnPrint" title="打印 A4 速查表（自动展开全部卡片）">🖨 <span class="lbl">打印</span></button>
+      <button class="btn primary" id="btnReview">开始复习</button>
+    </div>
+  </div>
+</div>
+
+<div class="shell">
+  <aside>
+    <div class="search">
+      <span class="ic">⌕</span>
+      <input id="q" type="search" placeholder="搜语法 / 中文 / 例句…" autocomplete="off" aria-label="搜索语法">
+      <kbd>/</kbd>
+    </div>
+    <nav id="nav"></nav>
+    <div class="side-tools">
+      <button class="btn ghost" id="btnStar">⭐ 只看必背 110</button>
+      <button class="btn ghost" id="btnUnmem">○ 只看未掌握</button>
+      <button class="btn ghost" id="btnExpand">↕ 全部展开 / 收起</button>
+      <button class="btn ghost" id="btnReset">↺ 清空进度</button>
+    </div>
+    <div class="side-note">勾选「已掌握」会记在本机浏览器里，下次打开自动恢复。<b>冲刺期</b>建议先专攻 ⭐ 必背项。</div>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <div class="kicker">JLPT N4 · GRAMMAR QUICK REFERENCE</div>
+      <h2>日语 N4 语法速查手册</h2>
+      <div class="jp">にほんごのうりょくしけん N4 ぶんぽう そくしゅう</div>
+      <p>162 个 N4 语法点，按“功能”重排成 10 章：先抓动词活用，再啃助词与て形，最后攻条件、推量、会话缩短形。每张卡片给出 <b>接续 + 中日对照例句 + 一条易错提醒</b>——信息量刚好 20 秒过一张。</p>
+      <div class="hero-stats">
+        <div class="hs"><b>162</b><span>语法点</span></div>
+        <div class="hs"><b>110</b><span>⭐ 必背核心</span></div>
+        <div class="hs"><b>40</b><span>自测题</span></div>
+        <div class="hs"><b>20 秒</b><span>过一张卡</span></div>
+      </div>
+      <div class="hero-hint">
+        <span class="chip"><kbd>/</kbd> 搜索</span>
+        <span class="chip"><kbd>J</kbd> / <kbd>K</kbd> 闪卡下一张 / 上一张</span>
+        <span class="chip"><kbd>空格</kbd> 翻卡</span>
+        <span class="chip">勾选自动保存</span>
+      </div>
+    </section>
+
+    <section class="panel" id="conj">
+      <div class="panel-h">
+        <h3>动词活用总表 · N4 八套变形</h3><span class="tag">先背这一页</span>
+        <span class="hint">自测法：随机报一个动词，10 秒内说出八种形</span>
+      </div>
+      <div class="panel-b">
+        <div class="conj-grid" id="conjTable"></div>
+        <div class="legend">读法：<b>書く</b>＝五段（一类）；<b>食べる</b>＝一段（二类）；<b>する・来る</b>＝不规则（三类）。「音便」指て形/た形的促音、拨音变化：書く→書いて、飲む→飲んで、待つ→待って。</div>
+        <div class="irr">
+          <div><b>する</b>：しない／します／して／した／できる／される／させる／させられる／しよう／しろ／すれば</div>
+          <div><b>来る（くる）</b>：来ない（こない）／来ます（きます）／来て（きて）／来た（きた）／来られる（こられる）／来させる（こさせる）／来い（こい）／来れば（くれば）</div>
+          <div><b>行く</b> 的て形是例外：<b>行って</b>（不是行いて）；た形：行った。</div>
+          <div><b>いい</b>（形容词）：よくない／よかった／よければ；<b>ない</b>：なかった／なければ。</div>
+          <div><b>较长形的完整拼写</b>：食べさせられる（使役受身）／食べさせます（使役）／食べられます（可能・受身）。</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <h2>语法点 · 按功能分章</h2>
+      <span class="sub" id="shownCount"></span>
+      <div class="seg" id="densitySeg">
+        <button data-d="open" class="on">全部展开</button>
+        <button data-d="closed">只显示卡面</button>
+      </div>
+    </div>
+
+    <div id="chapters"></div>
+    <div class="no-result" id="noResult">没有匹配的语法点。试试更短的关键词，或清空筛选。</div>
+
+    <section class="panel" id="index" style="margin-top:36px">
+      <div class="panel-h"><h3>速查索引 · 162 条一览</h3><span class="tag">打印时最有用</span>
+        <span class="hint">按章节列出全部句型，可点击跳转</span></div>
+      <div class="idx-wrap" id="idxWrap"></div>
+    </section>
+
+    <section class="review" id="review">
+      <div class="rbox" id="flash">
+        <div class="rbox-h"><h3>⚡ 闪卡模式</h3><span class="tag" id="fcTag">—</span></div>
+        <div class="fc-stage">
+          <div class="fc-q" id="fcQ">—</div>
+          <div class="fc-f" id="fcF"></div>
+          <div class="fc-a" id="fcA"></div>
+        </div>
+        <div class="fc-actions">
+          <button class="btn" id="fcPrev">← 上一张</button>
+          <button class="btn primary" id="fcShow">显示答案</button>
+          <button class="btn" id="fcNext">下一张 →</button>
+        </div>
+      </div>
+      <div class="rbox" id="quiz">
+        <div class="rbox-h"><h3>✓ 语法自测 40 题</h3><span class="tag" id="qzTag">答对 0 / 0</span></div>
+        <div class="qz-head"><span id="qzNo">第 1 / 40 题</span><div class="bar" style="flex:1"><i id="qzBar"></i></div><span id="qzScore"></span></div>
+        <div class="qz-q" id="qzQ">—</div>
+        <div class="qz-opts" id="qzOpts"></div>
+        <div class="qz-fb" id="qzFb"></div>
+        <div class="qz-foot">
+          <button class="btn" id="qzRestart">重做</button>
+          <button class="btn primary" id="qzNext" disabled>下一题 →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="foot-grid">
+    <div><b>冲刺 7 天怎么用</b><br>Day 1–2：第 1、3 章（活用 + 助词）→ Day 3：第 4、5 章（て形 + 条件）→ Day 4：第 2、7 章（授受 + 目的变化）→ Day 5：第 6 章（推量）→ Day 6：第 8–10 章（比较、易混、会话）→ Day 7：闪卡 + 40 题自测，只看没勾的卡。</div>
+    <div><b>关于范围</b><br>JLPT 官方不公布语法清单。本手册以《みんなの日本語》初级 2、TRY! N4、JLPTsensei 等常用教材与 N4 真题高频项为范围，共 162 条，含少量 N5 复习项（如 ながら、ので）与 N3 衔接项（如 わりに、くせに）。以真题为准，个别条目的级数在不同教材里会有出入。</div>
+    <div><b>使用建议</b><br>例句是学习用简化句，已尽量贴近自然日语；发现错漏请以你的教材/老师为准。真正“会用”靠输出：每张卡的例句，遮住中文自己翻译一遍，比读十遍有效。数据全部离线保存在这个 HTML 里，断网也能用。</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<!-- 手机底部导航 -->
+<nav class="tabbar" id="tabbar" aria-label="手机导航">
+  <a href="#conj" data-tab="conj"><span class="ic">文</span><b>速查</b></a>
+  <a href="#flash" data-tab="flash"><span class="ic">⚡</span><b>闪卡</b></a>
+  <a href="#quiz" data-tab="quiz"><span class="ic">✓</span><b>自测</b></a>
+  <a href="#index" data-tab="index"><span class="ic">⇣</span><b>索引</b></a>
+  <a href="#" data-tab="top"><span class="ic">↑</span><b>顶部</b></a>
+</nav>
+
+<script>
+/* ========== 数据（由 _src 下的分片合并注入） ========== */
+window.N4_DATA = { chapters: [], quiz: [] };
+/* ---- data-1.js ---- */
+/* N4 语法速查 · 数据分片 1：动词活用 / 授受表现 / 助词 */
+window.N4_DATA = window.N4_DATA || { chapters: [], quiz: [] };
+
+window.N4_DATA.chapters.push(
+{
+  id: "c1",
+  no: "01",
+  title: "动词变形与派生形式",
+  subtitle: "N4 的“底盘”：会变形，后面 80% 的句型才有意义",
+  intro: "N4 与 N5 最大的分水岭就是活用。受身、使役、使役受身、可能、意志、命令、禁止、条件形——这八套变形必须做到“看到就反应”。先用本章的活用总表自测：随机报一个动词，10 秒内说出八种形。",
+  tips: [
+    "五段动词受身＝あ段＋れる（書く→書かれる）；使役＝あ段＋せる（書く→書かせる）。",
+    "一段动词两者同形：食べられる＝“能被吃”也＝“能吃”；语境判断。",
+    "使役受身最易错：五段是“あ段＋される”（飲まされる），一段是“させられる”（食べさせられる）。",
+    "所有“形”都先看词尾：五段看最后一个假名在 a/i/u/e/o 哪段，一段直接去る。"
+  ],
+  items: [
+    {
+      id: "c1-01", star: 1, level: "N5复习",
+      p: "受け身形（受身）",
+      m: "被动：被……做；也可表示“受害”“客观叙述”。",
+      f: "五段：あ段＋れる／一段：る→られる／する→される／来る→来られる",
+      ex: [{ j: "私は先生に【ほめられました】。", z: "我被老师表扬了。" }, { j: "この歌は若い人に【よく歌われています】。", z: "这首歌经常被年轻人唱。" }],
+      n: "受身句里“被谁”用「に」，也可以「によって」（多用于创造、发明）。"
+    },
+    {
+      id: "c1-02", star: 1,
+      p: "使役形（～させる／～せる）",
+      m: "让……做、使……做；也可表示“允许”。",
+      f: "五段：あ段＋せる／一段：る→させる／する→させる／来る→来させる",
+      ex: [{ j: "母は弟に部屋を【そうじさせました】。", z: "妈妈让弟弟打扫房间。" }, { j: "子どもを外で【遊ばせて】います。", z: "让孩子在外面玩。" }],
+      n: "他动词使役用「人に＋物を」；自动词使役用「人を」。允许义常见于「好きにさせてください」。"
+    },
+    {
+      id: "c1-03", star: 1,
+      p: "使役受身形（～させられる）",
+      m: "被迫做某事（使役＋受身）。",
+      f: "五段：あ段＋される（飲まされる）／一段・する・来る：させられる",
+      ex: [{ j: "子どものころ、毎日ピアノを【練習させられました】。", z: "小时候每天被迫练钢琴。" }],
+      n: "口语里五段也常说「～させられる」（飲ませられる），意思相同。"
+    },
+    {
+      id: "c1-04", star: 1,
+      p: "可能形（～られる／～える）",
+      m: "能……、会……、可以……。",
+      f: "五段：え段＋る（書ける）／一段：る→られる／する→できる／来る→来られる",
+      ex: [{ j: "この店ではクレジットカードが【使えます】。", z: "这家店可以用信用卡。" }, { j: "私は日本語の新聞が【読めません】。", z: "我看不懂日语报纸。" }],
+      n: "可能形的宾语一般用「が」；短句里常省略「私は」。「見える／聞こえる」是“自然而然看得见／听得见”，不是可能形。"
+    },
+    {
+      id: "c1-05", star: 1,
+      p: "意志形（～よう／～おう）",
+      m: "表意志、提议：“……吧”“我要……”。",
+      f: "五段：お段＋う（行こう）／一段：る→よう（食べよう）／する→しよう／来る→来よう",
+      ex: [{ j: "そろそろ【帰ろう】か。", z: "差不多该回去了吧。" }, { j: "明日は早く【起きよう】。", z: "明天早点起床吧。" }],
+      n: "意志形＋「と思う」＝“我打算”；后面没有「か」时多表个人意志，有「か」时多为提议。"
+    },
+    {
+      id: "c1-06", star: 0,
+      p: "命令形",
+      m: "命令：“去做！”（男性、粗鲁、体育训练等场合）。",
+      f: "五段：え段（書け）／一段：ろ（食べろ）／する→しろ／来る→来い",
+      ex: [{ j: "早く【来い】！", z: "快点来！" }],
+      n: "对长辈、上级绝不能用。礼貌的命令用「～なさい」或「～てください」。"
+    },
+    {
+      id: "c1-07", star: 0,
+      p: "禁止形（な）",
+      m: "禁止：“不许……”“别……”，语气很强。",
+      f: "动词辞书形＋な",
+      ex: [{ j: "ここで写真を【撮るな】。", z: "这里不许拍照。" }],
+      n: "「～ないでください」才是礼貌的“请不要”。「な」属粗鲁命令，只能对平辈、晚辈用。"
+    },
+    {
+      id: "c1-08", star: 1,
+      p: "条件形（ば形）",
+      m: "假定：“如果……就……”。",
+      f: "五段：え段＋ば（書けば）／一段：る→れば／する→すれば／来る→来れば",
+      ex: [{ j: "時間が【あれば】、映画を見に行きます。", z: "如果有时间，就去看电影。" }, { j: "ボタンを【押せば】、おつりが出ます。", z: "按下按钮，零钱就会出来。" }],
+      n: "「ば」后面不能接意志、命令、请求（×行けば行ってください）。但其否定形「～なければ」可以。"
+    },
+    {
+      id: "c1-09", star: 1,
+      p: "たら形（过去形＋ら）",
+      m: "假定／实现：“……了的话”“要是……”。",
+      f: "动词・形容词的た形＋ら（書いたら／食べたら／安かったら／だったら）",
+      ex: [{ j: "雨が【降ったら】、試合は中止です。", z: "如果下雨，比赛就取消。" }, { j: "家に【着いたら】、電話してください。", z: "到家以后请给我打电话。" }],
+      n: "たら最“万能”：假定、发现、先后都能用，是会话里最常用的条件形。"
+    },
+    {
+      id: "c1-10", star: 1,
+      p: "～ない形／～なくて／～ないで",
+      m: "否定形及其两个て形：なくて＝因为不……；ないで＝不做……（而是）。",
+      f: "ない形：五段あ段＋ない／一段る→ない／する→しない／来る→来ない；なくて／ないで 均接ない形",
+      ex: [{ j: "お金が【なくて】、旅行に行けません。", z: "因为没钱，不能去旅行。" }, { j: "朝ごはんを【食べないで】、学校へ行きました。", z: "没吃早饭就去了学校。" }],
+      n: "なくて前多是原因、并列；ないで前多是“没做A就做B”。「～ないでください」＝请不要。"
+    },
+    {
+      id: "c1-11", star: 1,
+      p: "～なさい",
+      m: "（父母、老师对学生）吩咐：“去做……吧”。",
+      f: "动词ます形（去ます）＋なさい",
+      ex: [{ j: "もう遅いから、早く【寝なさい】。", z: "已经很晚了，快睡吧。" }],
+      n: "比命令形温和，比「てください」有“上对下”的味道。"
+    },
+    {
+      id: "c1-12", star: 0,
+      p: "お～ください／ご～ください",
+      m: "请您……（比「てください」更客气，多用于告示、服务用语）。",
+      f: "お＋和语动词ます形＋ください／ご＋汉语サ変动词＋ください",
+      ex: [{ j: "どうぞ、お【入り】ください。", z: "请进。" }, { j: "こちらにご【記入】ください。", z: "请在这里填写。" }],
+      n: "「お～ください」≠「お～になる」：前者是请求，后者是尊敬地叙述对方动作。"
+    }
+  ]
+},
+{
+  id: "c2",
+  no: "02",
+  title: "授受表现与敬语入门",
+  subtitle: "あげる・もらう・くれる：一条“箭头”决定用哪个词",
+  intro: "授受是 N4 最高频、也最容易混的一组。记住一条原则：先画箭头——东西或恩惠“从谁流向谁”，再决定用哪个动词。箭头朝外（我→别人）用あげる；箭头朝我（别人→我）用くれる；把“我”当接受者来叙述（我→得到）用もらう。",
+  tips: [
+    "あげる：我→你、我→他、他→他（主语是给出者）。",
+    "くれる：他→我、他→我家人（主语是给出者，受益者必须是“我方”）。",
+    "もらう：我→得到（主语是接受者，给出者用「に」或「から」）。",
+    "「てあげる」有“施恩”色彩，对上级慎用；请人帮忙用「～ていただけませんか」。"
+  ],
+  items: [
+    { id: "c2-01", star: 1, p: "～あげる", m: "（我）给（别人）……；别人给别人的叙述也可用。", f: "AはBに＋物＋をあげる（A 是给出者）", ex: [{ j: "私は友だちに本を【あげました】。", z: "我给了朋友一本书。" }, { j: "兄は彼女に花を【あげた】そうです。", z: "听说哥哥送了女朋友花。" }], n: "不能用于“别人给我”（×友だちは私に本をあげた→○くれました）。" },
+    { id: "c2-02", star: 1, p: "～もらう", m: "（我）从别人那里得到……。", f: "AはBに／から＋物＋をもらう（A 是接受者）", ex: [{ j: "私は先生に辞書を【もらいました】。", z: "我从老师那里得到一本词典。" }, { j: "友だちからお土産を【もらいました】。", z: "从朋友那里收到了特产。" }], n: "「に」和「から」都可，但“从组织、公司”多用「から」。主语是接受者。", star2: 1 },
+    { id: "c2-03", star: 1, p: "～くれる", m: "（别人）给我（或我家人）……。", f: "Aは私に＋物＋をくれる（A 是给出者，受益者必须是“我方”）", ex: [{ j: "母がセーターを【くれました】。", z: "妈妈给了我一件毛衣。" }, { j: "田中さんは弟に自転車を【くれた】。", z: "田中给了我弟弟一辆自行车。" }], n: "牢记：凡是“给我”，动词一定是くれる／くださる，绝不用あげる。" },
+    { id: "c2-04", star: 1, p: "～てあげる", m: "（我）为别人做……（施恩）。", f: "Vて＋あげる", ex: [{ j: "弟の宿題を見て【あげました】。", z: "我帮弟弟看了作业。" }], n: "对上级用会显得失礼，改用「お～しましょうか」。对晚辈/动植物可用「てやる」。", star2: 0 },
+    { id: "c2-05", star: 1, p: "～てもらう", m: "请别人为自己做……（我得到恩惠）。", f: "Vて＋もらう（＝Vてもらう）", ex: [{ j: "友だちに引っ越しを手伝って【もらいました】。", z: "我请朋友帮我搬了家。" }], n: "请求形「～てもらえませんか」比「てください」更客气。" },
+    { id: "c2-06", star: 1, p: "～てくれる", m: "别人为我（方）做……。", f: "Vて＋くれる", ex: [{ j: "山田さんが駅まで送って【くれました】。", z: "山田送我到车站。" }], n: "带感谢语气。若是“我请对方做”，用「てもらう」更自然。" },
+    { id: "c2-07", star: 1, p: "～てください", m: "请……（标准请求）。", f: "Vて＋ください", ex: [{ j: "ここに名前を書いて【ください】。", z: "请在这里写名字。" }], n: "礼貌但直接；更客气：「～ていただけませんか」「お～ください」。" },
+    { id: "c2-08", star: 1, p: "～ていただく", m: "（谦让语）请……、承蒙……做……。", f: "Vて＋いただく", ex: [{ j: "先生に作文を直して【いただきました】。", z: "请老师帮我改了作文。" }], n: "主语是“我（接受者）”。用于上级、客户非常得体。" },
+    { id: "c2-09", star: 1, p: "～てくださる", m: "（尊敬语）（对方）为我做……。", f: "Vて＋くださる（ます形：くださいます）", ex: [{ j: "社長が駅まで車で送って【くださいました】。", z: "社长开车送我到车站。" }], n: "主语是对方（上位者）。与「てくれる」意思相同，敬意更高。" },
+    { id: "c2-10", star: 0, p: "お～する／ご～する", m: "（谦让语）我为您做……。", f: "お＋和语动词ます形＋する／ご＋サ変动词＋する", ex: [{ j: "お荷物を【お持ちしましょう】か。", z: "我帮您拿行李吧？" }], n: "用于自己的动作，降低自己以抬高对方。", star2: 0 },
+    { id: "c2-11", star: 0, p: "お～になる／ご～になる", m: "（尊敬语）您做……。", f: "お＋和语动词ます形＋になる／ご＋サ変动词＋になる", ex: [{ j: "先生はもうお【帰り】になりました。", z: "老师已经回去了。" }], n: "主语必须是对方。一部分动词有专门尊敬语：いらっしゃる・召し上がる・ご覧になる・なさる。" },
+    { id: "c2-12", star: 0, p: "くださる／いただく／差し上げる", m: "くれる・もらう・あげる 的敬语版。", f: "くださる（尊敬）／いただく（谦让）／差し上げる（谦让，给上位者）", ex: [{ j: "先生から本を【いただきました】。", z: "从老师那里得到一本书。" }, { j: "先生が本を【くださいました】。", z: "老师给了我书。" }], n: "「差し上げる」现在偏生硬，日常对上级多用「お～します」或避免直接说“给”。" },
+    { id: "c2-13", star: 0, p: "でございます", m: "です 的郑重说法（服务业、正式场合）。", f: "名词＋でございます", ex: [{ j: "こちらが受付【でございます】。", z: "这里是前台。" }], n: "日常会话不用；面试、酒店、百货店常见。" },
+    { id: "c2-14", star: 0, p: "～てやる", m: "（粗俗/上对下）给……做……；也用于动植物。", f: "Vて＋やる", ex: [{ j: "毎朝、花に水を【やります】。", z: "每天早上给花浇水。" }], n: "对人用会显得居高临下，慎用。关西话里「～たる」也有类似用法。" }
+  ]
+});
+
+/* ---- data-2.js ---- */
+/* N4 语法速查 · 数据分片 2：助词 */
+window.N4_DATA = window.N4_DATA || { chapters: [], quiz: [] };
+
+window.N4_DATA.chapters.push(
+{
+  id: "c3",
+  no: "03",
+  title: "助词核心用法",
+  subtitle: "は/が、に/で、を、と、も……一个助词一个“功能槽”",
+  intro: "N4 的助词题不考“记不记得”，而考“区分”。学习方法：不要背“に＝在”，要背“に＝点（时间点、到达点、存在点）”；“で＝范围（动作发生的地方、手段、材料）”。本章每个助词后面都附了最易混的对比项。",
+  tips: [
+    "は提示“话题”，が提示“主语/新信息”。疑问词做主语时用が，回答也用が。",
+    "に＝点；で＝面（动作场所）、手段、原因、材料。",
+    "を＝宾语；移动动词的经过场所也用を（公園を歩く）。",
+    "も＝“也/连……都”；疑问词＋も＋否定＝全盘否定（誰もいない）。",
+    "しか＋否定＝“只有”；だけ＋肯定＝“只有”。"
+  ],
+  items: [
+    { id: "c3-01", star: 1, p: "は（主题）", m: "提示话题：“至于……”“……的话”。", f: "名词＋は（读 wa）", ex: [{ j: "私は学生です。【明日は】雨でしょう。", z: "我是学生。明天大概会下雨。" }], n: "は可覆盖を、が（后接は时が消失）：ご飯は食べた。对比、否定强调也常用は。" },
+    { id: "c3-02", star: 1, p: "が（主语・新信息）", m: "提示主语；引出新信息、焦点。", f: "名词＋が", ex: [{ j: "【誰が】来ましたか。…田中さん【が】来ました。", z: "谁来了？……田中来了。" }], n: "疑问词主语必用が；「～が好き／ほしい／できる／わかる」也用が。", star2: 1 },
+    { id: "c3-03", star: 1, p: "を（宾语・经过场所）", m: "标记动作的直接对象；移动动词表示经过、离开的场所。", f: "名词＋を", ex: [{ j: "毎朝、新聞【を】読みます。", z: "每天早上看报纸。" }, { j: "公園【を】散歩します。", z: "在公园散步。" }], n: "「を」后接「は」变「は」；自动词不能带を（×学校を行く→○学校に行く）。" },
+    { id: "c3-04", star: 1, p: "に（时间・到达点・存在点・对象）", m: "在（某时间/地点）；到（某地）；给（某人）；变成（某状态）。", f: "名词＋に", ex: [{ j: "７時【に】起きます。", z: "七点起床。" }, { j: "駅【に】着きました。", z: "到达车站了。" }, { j: "友だち【に】手紙を書きます。", z: "给朋友写信。" }, { j: "先生【に】なりたいです。", z: "想成为老师。" }], n: "存在句「机の上に本がある」用に；动作场所用で。" },
+    { id: "c3-05", star: 1, p: "で（动作场所・手段・原因・材料）", m: "在（某地）做；用（工具/语言）；因为；用（材料）。", f: "名词＋で", ex: [{ j: "図書館【で】勉強します。", z: "在图书馆学习。" }, { j: "電車【で】行きます。", z: "坐电车去。" }, { j: "風邪【で】休みました。", z: "因为感冒请假了。" }, { j: "木【で】作ります。", z: "用木头做。" }], n: "范围「クラスで一番」、合计「全部で」也用で。" },
+    { id: "c3-06", star: 1, p: "と（共同・引用・结果）", m: "和（某人）一起；说/想的内容；变成（结果）。", f: "名词＋と／「～」＋と＋言う・思う・書く", ex: [{ j: "友だち【と】映画を見ます。", z: "和朋友看电影。" }, { j: "「行きます」【と】言いました。", z: "他说“我去”。" }, { j: "氷が水【と】なりました。", z: "冰变成了水。" }], n: "「と」也可表条件（见后章）。引用时「と」前可加「」。" },
+    { id: "c3-07", star: 1, p: "へ（方向）", m: "朝、向（某方向）去。", f: "名词＋へ（读 e）", ex: [{ j: "来年、日本【へ】行きます。", z: "明年去日本。" }], n: "与「に」多可互换，但「へ」更强调方向；「に」更强调到达点。" },
+    { id: "c3-08", star: 1, p: "から（起点・来源・原因）", m: "从（时间/地点）；来自；因为。", f: "名词＋から", ex: [{ j: "９時【から】授業です。", z: "九点开始上课。" }, { j: "友だち【から】電話がありました。", z: "朋友来了电话。" }, { j: "忙しい【から】、行きません。", z: "因为忙，不去。" }], n: "「～からです」表原因句末名词化：遅れたのは、寝坊したからです。" },
+    { id: "c3-09", star: 1, p: "まで（终点）", m: "到（某地/某时）为止；甚至。", f: "名词＋まで", ex: [{ j: "５時【まで】働きます。", z: "工作到五点。" }, { j: "駅【まで】歩きました。", z: "走到了车站。" }], n: "まで＝持续到终点；までに＝在……之前（期限）。" },
+    { id: "c3-10", star: 0, p: "より（比较・起点）", m: "比……；从（比……更）。", f: "AはB＋より＋形容词", ex: [{ j: "今日は昨日【より】寒いです。", z: "今天比昨天冷。" }], n: "「AよりBのほうが…」＝“比起A，B更……”。汉字告示里「～より」也表“自……（开始）”。" },
+    { id: "c3-11", star: 1, p: "の（所属・名词化・同位）", m: "的；把动词句变成名词；说明内容。", f: "名词＋の＋名词／动词普通形＋の", ex: [{ j: "これは私【の】本です。", z: "这是我的书。" }, { j: "走る【の】が好きです。", z: "喜欢跑步。" }, { j: "彼が来た【の】を知りませんでした。", z: "我不知道他来了。" }], n: "名词化「の」与「こと」：口语多用の；「こと」更书面、可用于「～ことができる」。" },
+    { id: "c3-12", star: 1, p: "も（也・强调・全否）", m: "也；强调数量之多；疑问词＋も＋否定＝全都不。", f: "名词＋も／数量词＋も", ex: [{ j: "私【も】行きます。", z: "我也去。" }, { j: "３時間【も】待ちました。", z: "等了整整三个小时。" }, { j: "誰【も】来ませんでした。", z: "谁也没来。" }], n: "「何も」＝什么也（没）；「どこにも」＝哪里也（没）。" },
+    { id: "c3-13", star: 1, p: "しか～ない", m: "只有……（配合否定，强调“仅此而已”）。", f: "名词＋しか＋否定", ex: [{ j: "お金が千円【しか】ありません。", z: "只有一千日元。" }], n: "しか必须与否定呼应；だけ是肯定叙述，しか带“不够、遗憾”的语气。" },
+    { id: "c3-14", star: 1, p: "だけ", m: "只、仅。", f: "名词＋だけ／动词普通形＋だけ", ex: [{ j: "見る【だけ】で、買いません。", z: "只是看看，不买。" }], n: "「だけで」＝仅靠；「だけでなく」＝不仅……而且。" },
+    { id: "c3-15", star: 1, p: "ばかり", m: "净是……；刚刚……；大约……。", f: "名词＋ばかり／Vた＋ばかり／数量词＋ばかり", ex: [{ j: "彼は文句【ばかり】言っています。", z: "他净发牢骚。" }, { j: "今、帰ってきた【ばかり】です。", z: "刚回来。" }], n: "Vたばかり＝主观“刚”；Vたところ＝客观“刚刚完成”。ばかりだ也表“越来越……”。" },
+    { id: "c3-16", star: 1, p: "くらい／ぐらい", m: "大约（数量/程度）；“至少……”“简直……”。", f: "数量词＋くらい／动词普通形＋くらい", ex: [{ j: "30分【ぐらい】かかります。", z: "大约要三十分钟。" }, { j: "泣きたい【くらい】疲れました。", z: "累得都想哭了。" }], n: "くらい和ほど常可互换；くらい偏口语、表最低限度，ほど偏程度高。" },
+    { id: "c3-17", star: 0, p: "ほど", m: "程度：到……的地步；大约。", f: "名词＋ほど／动词普通形＋ほど", ex: [{ j: "死ぬ【ほど】痛いです。", z: "痛得要死。" }], n: "「～ほど～ない」＝不如……那么……；「～ば～ほど」＝越……越……。" },
+    { id: "c3-18", star: 0, p: "ずつ", m: "每……；各……。", f: "数量词＋ずつ", ex: [{ j: "一人【ずつ】名前を言ってください。", z: "请每人依次说一下名字。" }, { j: "毎日少し【ずつ】覚えます。", z: "每天记一点。" }], n: "表平均分配或少量逐步。" },
+    { id: "c3-19", star: 0, p: "など", m: "等等、之类（列举、谦逊）。", f: "名词＋など", ex: [{ j: "りんごやみかん【など】を買いました。", z: "买了苹果、橘子之类的。" }], n: "口语常缩短为「なんか」「なんて」。自谦时：私などまだまだです。" },
+    { id: "c3-20", star: 0, p: "とか", m: "……啦……啦（口语列举，不确定）。", f: "名词/动词普通形＋とか", ex: [{ j: "休みの日は映画【とか】見ます。", z: "休息日看看电影什么的。" }], n: "口语色彩强；书面用「や」「など」。" },
+    { id: "c3-21", star: 0, p: "ながら（同时）", m: "一边……一边……。", f: "动词ます形（去ます）＋ながら", ex: [{ j: "音楽を聞き【ながら】勉強します。", z: "一边听音乐一边学习。" }], n: "主语必须同一人；「～ながらも」表逆接（虽然……却）。" }
+  ]
+});
+
+/* ---- data-3.js ---- */
+/* N4 语法速查 · 数据分片 3：时间・体（时态与相） */
+window.N4_DATA = window.N4_DATA || { chapters: [], quiz: [] };
+
+window.N4_DATA.chapters.push(
+{
+  id: "c4",
+  no: "04",
+  title: "时间与“体”（て形系列）",
+  subtitle: "ている・てある・ておく・てしまう・てくる・ていく：动作处于哪个阶段",
+  intro: "「体（aspect）」是日语 N4 的隐形考点：同样是一件事，用「ておく」表示“为之后做准备”，用「てしまう」表示“做完了/做糟了”，用「てみる」表示“试着做”。本章按“准备→进行→完成→尝试→方向”排序，理解顺序比死记更牢。",
+  tips: [
+    "ている：正在做（动作动词）／已经处于某状态（瞬间动词：結婚している、知っている）。",
+    "てある：某人有意做完某事，结果还留着（他动词＋が/を）。",
+    "ておく：为将来做准备而先做；也表“放置不管”。",
+    "てしまう：完成（遗憾、无奈的语气）；口语缩成「ちゃう／じゃう」。",
+    "てくる／ていく：空间上“来/去”，时间上“至今/今后”。"
+  ],
+  items: [
+    { id: "c4-01", star: 1, p: "～ている", m: "正在……；或表示动作结果留下的状态。", f: "Vて＋いる", ex: [{ j: "今、ご飯を食べ【ています】。", z: "现在正在吃饭。" }, { j: "彼は東京に住ん【でいます】。", z: "他住在东京。" }, { j: "もう結婚し【ています】。", z: "已经结婚了。" }], n: "「知る」的进行状态固定说「知っている」（知道），否定「知らない」。" },
+    { id: "c4-02", star: 1, p: "～てある", m: "（有意）已经做好，结果保留着。", f: "他动词て形＋ある（宾语多用が）", ex: [{ j: "窓が開け【てあります】。", z: "窗户开着（有人特意打开的）。" }, { j: "壁に地図が貼っ【てあります】。", z: "墙上贴着地图。" }], n: "与ている的区别：ている是“自然状态/正在”，てある强调“人为准备的结果”。" },
+    { id: "c4-03", star: 1, p: "～ておく", m: "预先做好（为之后）；就那样放着。", f: "Vて＋おく", ex: [{ j: "先に予約し【ておきます】。", z: "先预约好。" }, { j: "そのままにし【ておいて】ください。", z: "请就那样放着。" }], n: "口语缩成「とく」（予約しとく）。" },
+    { id: "c4-04", star: 1, p: "～てしまう", m: "做完（完了）；不小心做了（遗憾）。", f: "Vて＋しまう", ex: [{ j: "宿題はもうやっ【てしまいました】。", z: "作业已经做完了。" }, { j: "財布を落とし【てしまいました】。", z: "把钱包弄丢了。" }], n: "口语：～ちゃう／～じゃう（食べちゃった、飲んじゃった）。" },
+    { id: "c4-05", star: 1, p: "～てみる", m: "试着做……（看结果如何）。", f: "Vて＋みる", ex: [{ j: "この料理を食べ【てみて】ください。", z: "请尝尝这道菜。" }], n: "「てみる」的“看”不写汉字；与「見る」无关。" },
+    { id: "c4-06", star: 1, p: "～てくる", m: "（从过去/远处）……过来；开始……起来；去了又回来。", f: "Vて＋くる", ex: [{ j: "ちょっとコンビニへ行っ【てきます】。", z: "我去一下便利店就回来。" }, { j: "だんだん寒くなっ【てきました】。", z: "渐渐冷起来了。" }, { j: "日本語を勉強し【てきました】。", z: "一直学到今天。" }], n: "「行ってきます」是出门时的固定寒暄（我走了）。" },
+    { id: "c4-07", star: 1, p: "～ていく", m: "（从现在）……下去；渐渐……；离开。", f: "Vて＋いく", ex: [{ j: "これからも日本語を勉強し【ていきます】。", z: "今后也会继续学日语。" }, { j: "人口は減っ【ていく】でしょう。", z: "人口大概会继续减少吧。" }], n: "与てくる方向相反：てくる＝朝现在/我这边；ていく＝朝未来/远处。" },
+    { id: "c4-08", star: 1, p: "～たことがある", m: "有过……的经历。", f: "Vた＋ことがある（否定：～たことがない）", ex: [{ j: "富士山に登っ【たことがあります】。", z: "我爬过富士山。" }], n: "问经历：～たことがありますか。注意与「～ことがある＝有时会」区分（辞书形＋ことがある）。" },
+    { id: "c4-09", star: 1, p: "～たばかり", m: "刚刚……（说话人主观觉得时间很近）。", f: "Vた＋ばかり", ex: [{ j: "日本に来【たばかり】です。", z: "刚来日本。" }], n: "与「たところ」区别：ばかり主观（几个月前也可说“刚”），ところ客观（真的刚完成）。" },
+    { id: "c4-10", star: 1, p: "まだ～ていない", m: "还没有……。", f: "まだ＋Vて＋いない", ex: [{ j: "昼ご飯をまだ食べ【ていません】。", z: "还没吃午饭。" }], n: "肯定回答用「もう食べました」；「まだ食べません」是“还不吃”，不是“还没吃”。" },
+    { id: "c4-11", star: 1, p: "もう～た", m: "已经……了。", f: "もう＋Vた", ex: [{ j: "レポートはもう出し【ました】。", z: "报告已经交了。" }], n: "「もう」＋否定＝“不再……”：もうタバコは吸いません。" },
+    { id: "c4-12", star: 1, p: "～ところだ（３种）", m: "正要……（これから）／正在……（今）／刚刚……（た）。", f: "V辞书形＋ところ／Vている＋ところ／Vた＋ところ", ex: [{ j: "今から出かける【ところ】です。", z: "正要出门。" }, { j: "今、電話し【ているところ】です。", z: "正在打电话。" }, { j: "たった今、駅に着い【たところ】です。", z: "刚到车站。" }], n: "「ところだった」＝差点就……（多与「もう少しで」搭配）。" },
+    { id: "c4-13", star: 1, p: "～あいだ／～あいだに", m: "在……期间（一直）／在……期间（某个时点）。", f: "Vている／Nの＋あいだ（に）", ex: [{ j: "夏休みの【あいだ】、ずっと国にいました。", z: "暑假期间一直在老家。" }, { j: "私が留守の【あいだに】、荷物が届きました。", z: "我不在的时候，包裹送到了。" }], n: "あいだに后接瞬间动作；あいだ后接持续状态。" },
+    { id: "c4-14", star: 1, p: "～うちに", m: "趁着……（状态没变之前）做……。", f: "Vている／Vない／い形／な形な／Nの＋うちに", ex: [{ j: "温か【いうちに】食べてください。", z: "请趁热吃。" }, { j: "忘れない【うちに】メモします。", z: "趁没忘先记下来。" }], n: "「うちに」也可表“在……过程中不知不觉变化”：歩いているうちに、雨がやんだ。" },
+    { id: "c4-15", star: 1, p: "～てから", m: "……之后（再做）。", f: "Vて＋から", ex: [{ j: "手を洗っ【てから】、ご飯を食べます。", z: "洗手后再吃饭。" }], n: "强调先后顺序；「～てからでないと」＝不先……就不能……。" },
+    { id: "c4-16", star: 1, p: "～前に／～後で", m: "在……之前／在……之后。", f: "V辞书形＋前に／Nの＋前に；Vた＋後で／Nの＋後で", ex: [{ j: "寝る【前に】、歯をみがきます。", z: "睡前刷牙。" }, { j: "仕事の【後で】、飲みに行きます。", z: "工作后去喝酒。" }], n: "前に前面用辞书形（不能用た形）；後で前面用た形。" },
+    { id: "c4-17", star: 1, p: "～とき", m: "……的时候。", f: "V普通形／い形／な形な／Nの＋とき", ex: [{ j: "子どもの【とき】、よく川で遊びました。", z: "小时候常在河里玩。" }, { j: "日本へ行く【とき】、カメラを買いました。", z: "去日本的时候买了相机。" }], n: "行くとき＝去之前；行ったとき＝到日本之后。时态决定“哪个时点”。" },
+    { id: "c4-18", star: 0, p: "～たびに", m: "每当……就……。", f: "V辞书形／Nの＋たびに", ex: [{ j: "この写真を見る【たびに】、学生時代を思い出します。", z: "每次看到这张照片，就想起学生时代。" }], n: "与「～と会うたびに」＝每次见面。比「～たら」更强调反复。" },
+    { id: "c4-19", star: 0, p: "～までに", m: "在……之前（期限）。", f: "N／V辞书形＋までに", ex: [{ j: "金曜日【までに】返してください。", z: "请在星期五之前还给我。" }], n: "まで＝一直持续到……；までに＝截止期限那一刻前完成。" },
+    { id: "c4-20", star: 0, p: "～てからでないと", m: "不先……的话，就不能……。", f: "Vて＋からでないと／からでなければ", ex: [{ j: "先生に相談し【てからでないと】、決められません。", z: "不先和老师商量，就没法决定。" }], n: "后半句必须是否定或困难表达。" },
+    { id: "c4-21", star: 0, p: "～一方だ／～ばかりだ", m: "（不好方向）一直……下去、越来越……。", f: "V辞书形＋一方だ／V辞书形＋ばかりだ", ex: [{ j: "物価は上がる【一方】です。", z: "物价一个劲儿地上涨。" }], n: "一方だ多接变化动词，常带负面评价。" }
+  ]
+});
+
+/* ---- data-4.js ---- */
+/* N4 语法速查 · 数据分片 4：条件・假定・义务 */
+window.N4_DATA = window.N4_DATA || { chapters: [], quiz: [] };
+
+window.N4_DATA.chapters.push(
+{
+  id: "c5",
+  no: "05",
+  title: "条件・假定・义务",
+  subtitle: "と・ば・たら・なら 四兄弟 + 许可/义务/禁止/后悔",
+  intro: "四个条件形不是“同义词”，而是四种不同的“假设方式”：と＝自然必然，ば＝一般条件，たら＝具体实现，なら＝承接话题的假定。考试最爱考“哪个条件形不能接请求/意志”，以及“たら”的意外发现用法。",
+  tips: [
+    "と：后项不能接意志、命令、请求（×春になると、花見に行こう）。",
+    "ば：后项同样不能接意志、命令、请求；但「～ばいい／ばよかった」是固定说法。",
+    "たら：最万能，可接请求、意志；还有“做了……却发现……”的用法。",
+    "なら：承接对方的话或已知信息，“如果是……的话（我建议）”。",
+    "义务三兄弟：なければならない（客观义务）＞なくてはいけない（必须）＞ほうがいい（建议）。"
+  ],
+  items: [
+    { id: "c5-01", star: 1, p: "～と（条件）", m: "一……就……；如果……必然……（自然规律、习惯、机器操作）。", f: "V辞书形／い形／な形だ／Nだ＋と", ex: [{ j: "春になる【と】、桜が咲きます。", z: "一到春天，樱花就开。" }, { j: "このボタンを押す【と】、電気がつきます。", z: "按这个按钮，灯就会亮。" }], n: "后项不能是意志、命令、请求、劝诱。常用于说明使用方法、自然现象。" },
+    { id: "c5-02", star: 1, p: "～ば（条件）", m: "如果……就……（一般性假定）。", f: "条件形（え段＋ば／れば／すれば／来れば）", ex: [{ j: "安けれ【ば】、買います。", z: "如果便宜就买。" }, { j: "時間があれ【ば】、行きます。", z: "如果有时间就去。" }], n: "后项不能接命令、请求（×あれば、教えてください）。固定说法：～ばいい（……就好）、～ばよかった（早知道就……）。" },
+    { id: "c5-03", star: 1, p: "～たら（条件）", m: "……了的话；如果……（具体、个别的情况）。", f: "Vた／い形かった／な形だった／Nだった＋ら", ex: [{ j: "雨が降っ【たら】、行きません。", z: "如果下雨就不去。" }, { j: "家に帰っ【たら】、誰もいませんでした。", z: "回到家，发现一个人也没有。" }], n: "“意外发现”用法是 N4 高频：～たら、～ていた（去了才发现……）。" },
+    { id: "c5-04", star: 1, p: "～なら（条件）", m: "如果是……的话（承接话题，给建议/判断）。", f: "N／V普通形＋なら", ex: [{ j: "日本へ行く【なら】、新幹線が便利です。", z: "如果去日本，新干线很方便。" }, { j: "田中さん【なら】、きっと来ますよ。", z: "要是田中先生的话，一定会来。" }], n: "「なら」前项可以是对方刚说的话，后项多为判断、建议、意志。" },
+    { id: "c5-05", star: 1, p: "～ても／～でも", m: "即使……也……；无论……都……。", f: "Vて＋も／い形→くても／な形・N＋でも", ex: [{ j: "雨が降っ【ても】、試合をします。", z: "即使下雨也比赛。" }, { j: "いくら高く【ても】、買います。", z: "无论多贵都买。" }], n: "疑问词＋ても＝无论……都（誰が来ても、何をしても）。" },
+    { id: "c5-06", star: 1, p: "～てもいい", m: "可以……（许可）。", f: "Vて＋もいい", ex: [{ j: "ここに座っ【てもいい】ですか。", z: "可以坐这里吗？" }, { j: "先に帰っ【てもいい】ですよ。", z: "你可以先回去。" }], n: "疑问形「～てもいいですか」是请求许可的固定说法。" },
+    { id: "c5-07", star: 1, p: "～なくてもいい", m: "不……也可以（没必要）。", f: "Vない＋くてもいい", ex: [{ j: "明日は来【なくてもいい】です。", z: "明天不来也可以。" }], n: "与「～なければならない」正好相反，是考试常考的反义配对。" },
+    { id: "c5-08", star: 1, p: "～なければならない", m: "必须……（客观义务、规则）。", f: "Vない＋ければならない／なくてはならない", ex: [{ j: "毎日、薬を飲ま【なければなりません】。", z: "必须每天吃药。" }], n: "口语缩成「なきゃ」「なくちゃ」。否定义务＝なくてもいい。" },
+    { id: "c5-09", star: 1, p: "～なくてはいけない", m: "必须……（主观“不得不”）。", f: "Vない＋くてはいけない／なくてはだめだ", ex: [{ j: "明日までに宿題を出さ【なくてはいけません】。", z: "明天之前必须交作业。" }], n: "与「なければならない」几乎同义；いけない更口语、更有“没办法”的语气。" },
+    { id: "c5-10", star: 1, p: "～てはいけない", m: "不可以……（禁止）。", f: "Vて＋はいけない／Vてはだめだ", ex: [{ j: "ここで写真を撮っ【てはいけません】。", z: "这里不可以拍照。" }], n: "礼貌的禁止：「～ないでください」。强烈禁止：「～な」。", star2: 1 },
+    { id: "c5-11", star: 1, p: "～てもかまわない", m: "……也没关系（允许，较宽容）。", f: "Vて＋もかまわない", ex: [{ j: "少しくらい遅れ【てもかまいません】。", z: "稍微迟到一点也没关系。" }], n: "比「てもいい」更书面、更强调“不介意”。" },
+    { id: "c5-12", star: 1, p: "～ばよかった", m: "早知道就……了（对过去的后悔）。", f: "条件形＋よかった（＝～ればよかった）", ex: [{ j: "もっと早く寝れ【ばよかった】。", z: "早知道就早点睡了。" }, { j: "傘を持って来【ればよかった】。", z: "早知道就带伞来了。" }], n: "常与「～のに」连用加强后悔：買えばよかったのに。" },
+    { id: "c5-13", star: 0, p: "～なければよかった", m: "早知道就不……了。", f: "Vない＋ければよかった", ex: [{ j: "あんなこと、言わ【なければよかった】。", z: "早知道就不说那种话了。" }], n: "与「ばよかった」互为反义：一个后悔“没做”，一个后悔“做了”。" }
+  ]
+});
+
+/* ---- data-5.js ---- */
+/* N4 语法速查 · 数据分片 5：判断・推量・传闻 */
+window.N4_DATA = window.N4_DATA || { chapters: [], quiz: [] };
+
+window.N4_DATA.chapters.push(
+{
+  id: "c6",
+  no: "06",
+  title: "判断・推量・传闻",
+  subtitle: "かもしれない／でしょう／ようだ／らしい／そうだ／はずだ：把握“确定度”",
+  intro: "这一组全是“我有多确定”。把确定度从低到高排成一条线，比逐个背更容易：かもしれない（也许 50%）→ でしょう・だろう（大概 70%）→ ようだ（根据观察 80%）→ らしい（听说/传闻 80%）→ はずだ（按理必然 90%）→ にちがいない（一定 95%）。",
+  tips: [
+    "ようだ：根据眼前观察或感觉推测，书面、客观。",
+    "らしい：根据听到的消息或典型特征判断，“听说/好像”。",
+    "みたいだ：ようだ的口语版，接续更简单（N/普通形＋みたい）。",
+    "そうだ 有两个！様態（看起来……）接ます形词干；伝聞（听说……）接普通形。",
+    "はずだ＝按道理、按预定应该；はずがない＝不可能。"
+  ],
+  items: [
+    { id: "c6-01", star: 1, p: "～かもしれない", m: "也许、说不定（可能性较低或不确切）。", f: "V普通形／い形／な形／N＋かもしれない", ex: [{ j: "明日は雨【かもしれない】。", z: "明天也许会下雨。" }, { j: "彼はもう帰った【かもしれません】。", z: "他可能已经回去了。" }], n: "礼貌形：かもしれません。比「でしょう」更不确定。" },
+    { id: "c6-02", star: 1, p: "～でしょう／～だろう", m: "大概……吧（推测、确认）。", f: "V普通形／い形／な形／N＋でしょう", ex: [{ j: "明日は晴れる【でしょう】。", z: "明天大概会晴吧。" }, { j: "これ、おいしい【でしょう】？", z: "这个好吃吧？（寻求同意）" }], n: "降调＝推测；升调＝向对方确认。丁寧形直接接：学生でしょう。" },
+    { id: "c6-03", star: 1, p: "～ようだ", m: "好像……、似乎……（根据观察/感觉的推测）。", f: "V普通形／い形／な形な／Nの＋ようだ", ex: [{ j: "外は寒い【ようです】。", z: "外面好像很冷。" }, { j: "だれか来た【ようだ】。", z: "好像有人来过。" }], n: "连体形「ようなN」：子どものような人。口语常用「みたいだ」。", star2: 1 },
+    { id: "c6-04", star: 1, p: "～らしい", m: "听说……；好像……（有典型特征）。", f: "V普通形／い形／な形／N＋らしい", ex: [{ j: "田中さんは来月結婚する【らしい】。", z: "听说田中下个月结婚。" }, { j: "今日は春【らしい】暖かさだ。", z: "今天暖和得像春天一样。" }], n: "传闻用法常与「～によると」呼应；「男らしい」＝有男子气概。" },
+    { id: "c6-05", star: 1, p: "～みたいだ", m: "好像……（らしい/ようだ 的口语形式）。", f: "V普通形／い形／な形／N＋みたいだ", ex: [{ j: "だれか来た【みたい】。", z: "好像有人来了。" }, { j: "彼は子ども【みたい】だ。", z: "他像个孩子。" }], n: "口语色彩强，书面语少用；な形、N 直接接，不用「の/な」。" },
+    { id: "c6-06", star: 1, p: "～はずだ", m: "按理应该……、应该会……（有根据的判断）。", f: "V普通形／い形／な形な／Nの＋はずだ", ex: [{ j: "彼はもう着いている【はず】です。", z: "他应该已经到了。" }, { j: "この店は日曜日は休みの【はず】だ。", z: "这家店星期天应该休息。" }], n: "「～はずだった」＝本来应该……（却没实现），带遗憾。" },
+    { id: "c6-07", star: 1, p: "～はずがない", m: "不可能……（强烈否定推测）。", f: "V普通形／い形／な形な／Nの＋はずがない", ex: [{ j: "あの人がそんなことをする【はずがない】。", z: "那个人不可能做那种事。" }], n: "口语也说「わけがない」，但わけがない侧重“逻辑上没道理”。" },
+    { id: "c6-08", star: 1, p: "～にちがいない", m: "一定……、肯定……（很有把握）。", f: "V普通形／い形／な形／N＋にちがいない", ex: [{ j: "電気がついているから、家にいる【にちがいない】。", z: "灯亮着，他肯定在家。" }], n: "书面语感强，常出现在阅读理解中。" },
+    { id: "c6-09", star: 1, p: "～ような／～ように", m: "像……那样的／像……一样地。", f: "V普通形／Nの＋ような＋N；＋ように＋V", ex: [{ j: "彼は日本人の【ような】顔をしています。", z: "他长着一张日本人似的脸。" }, { j: "鳥の【ように】飛びたいです。", z: "想像鸟一样飞。" }], n: "与比况的「みたいな/みたいに」同义，后者更口语。" },
+    { id: "c6-10", star: 1, p: "～そうだ（様態）", m: "看起来……（凭外观判断）。", f: "Vます形（去ます）／い形（去い）／な形＋そうだ", ex: [{ j: "このケーキはおいし【そう】です。", z: "这个蛋糕看起来很好吃。" }, { j: "雨が降り【そう】です。", z: "看起来要下雨。" }], n: "例外：いい→よさそう、ない→なさそう。与伝聞的そうだ接续完全不同。", star2: 1 },
+    { id: "c6-11", star: 1, p: "～そうだ（伝聞）", m: "听说……（转述听到的信息）。", f: "V普通形／い形／な形／N＋そうだ（だ 保留）", ex: [{ j: "天気予報によると、明日は雪が降る【そうです】。", z: "据天气预报，明天会下雪。" }, { j: "彼は元気だ【そうです】。", z: "听说他很好。" }], n: "常与「～によると／～の話では」呼应；传闻不能用自己的直接体验。" },
+    { id: "c6-12", star: 0, p: "～とのことだ", m: "据说……（书面、新闻报道式传闻）。", f: "V普通形／N＋とのことだ", ex: [{ j: "会議は中止になった【とのことです】。", z: "据说会议取消了。" }], n: "比「そうだ」正式，多见于商务邮件、新闻。" },
+    { id: "c6-13", star: 0, p: "～という", m: "叫做……；所谓的……。", f: "N＋という＋N", ex: [{ j: "「さくら」【という】店で食べました。", z: "在一家叫“さくら”的店吃的。" }], n: "「～ということだ」＝也就是说/据说；「～という意味」＝……的意思。" },
+    { id: "c6-14", star: 0, p: "～と聞いている", m: "听说……、据我所知……。", f: "V普通形＋と聞いている／と聞いた", ex: [{ j: "来年、ここに新しい駅ができる【と聞いています】。", z: "听说明年这里要建新车站。" }], n: "强调“听到的信息一直记着”，比「そうだ」更有“我了解到”的语气。" },
+    { id: "c6-15", star: 0, p: "～っぽい", m: "有点……的样子、容易……（口语构词）。", f: "N／い形（去い）／Vます形＋っぽい", ex: [{ j: "彼は少し子ども【っぽい】ところがある。", z: "他有点孩子气。" }, { j: "この白い服は汚れ【っぽい】。", z: "这件白衣服容易脏。" }], n: "常见：忘れっぽい（健忘）、怒りっぽい（易怒）、安っぽい（廉价感）。" }
+  ]
+});
+
+/* ---- data-6.js ---- */
+/* N4 语法速查 · 数据分片 6：目的・变化・意志 */
+window.N4_DATA = window.N4_DATA || { chapters: [], quiz: [] };
+
+window.N4_DATA.chapters.push(
+{
+  id: "c7",
+  no: "07",
+  title: "目的・变化・意志",
+  subtitle: "ために／ように／ようになる／ことにする：想做、能做、决定做",
+  intro: "汉语一个“为了/变得/决定”，日语有四五种说法，区别在于“谁在控制”。ために＝自己有意为之；ように＝让状态自然形成；ようになる＝能力或习惯的变化；ことにする＝自己决定；ことになる＝被决定/客观结果。",
+  tips: [
+    "ために：前后主语可以不同，但前项必须是意志性动作。",
+    "ように：前项多为可能形、ない形、自动词等非意志状态。",
+    "ようにする：努力做到；ようになる：能力/习惯自然变化。",
+    "ことにする：我决定；ことになる：被决定、结果变成。",
+    "つもり：主观打算；予定：客观日程。"
+  ],
+  items: [
+    { id: "c7-01", star: 1, p: "～ために（目的）", m: "为了……（有意去做）。", f: "V辞书形／Nの＋ために", ex: [{ j: "日本で働く【ために】、日本語を勉強しています。", z: "为了在日本工作而学日语。" }, { j: "家族の【ために】、一生懸命働きます。", z: "为了家人拼命工作。" }], n: "「ために」还可表原因（因为……）：事故のために、電車が遅れた。" },
+    { id: "c7-02", star: 1, p: "～ように（目的）", m: "为了能够……、为了不让……（前项多为状态）。", f: "V辞书形／Vない＋ように", ex: [{ j: "忘れない【ように】、メモしてください。", z: "为了不忘，请记下来。" }, { j: "日本語が話せる【ように】、毎日練習しています。", z: "为了能说日语，每天练习。" }], n: "前项常为可能形、ない形、わかる等非意志表达。" },
+    { id: "c7-03", star: 1, p: "～のに（目的）", m: "用于……、为了……（后面多接「使う／必要／役に立つ」等）。", f: "V辞书形／N＋に＋使う・必要だ・役に立つ", ex: [{ j: "このはさみは紙を切る【のに】使います。", z: "这把剪刀用来剪纸。" }, { j: "日本語を勉強する【のに】、辞書が必要です。", z: "学日语需要词典。" }], n: "与逆接的「のに」（明明……却）同形不同义，看后项：后项是“使用/需要”就是目的。" },
+    { id: "c7-04", star: 1, p: "～ようにする", m: "努力做到……、尽量……。", f: "V辞书形／Vない＋ようにする", ex: [{ j: "毎朝、新聞を読む【ようにしています】。", z: "我尽量每天早上看报纸。" }, { j: "遅刻しない【ようにしてください】。", z: "请尽量不要迟到。" }], n: "「～ようにしている」＝一直努力保持的习惯；「～ようにしてください」＝请务必做到。" },
+    { id: "c7-05", star: 1, p: "～ようになる", m: "变得能……、逐渐养成……（能力/状态的变化）。", f: "V辞书形／Vない＋ようになる", ex: [{ j: "日本語が話せる【ようになりました】。", z: "变得会说日语了。" }, { j: "毎朝走る【ようになりました】。", z: "养成了每天早上跑步的习惯。" }], n: "与「ようにする」区别：する＝人为努力；なる＝自然变化结果。" },
+    { id: "c7-06", star: 1, p: "～ことにする", m: "（自己）决定……。", f: "V辞书形／Vない＋ことにする", ex: [{ j: "来月から日本語を習う【ことにしました】。", z: "决定从下个月开始学日语。" }, { j: "今日は飲まない【ことにします】。", z: "今天决定不喝。" }], n: "「ことにしている」＝自己定下的习惯/规矩。" },
+    { id: "c7-07", star: 1, p: "～ことになる", m: "（被）决定……、结果变成……。", f: "V辞书形／Vない＋ことになる", ex: [{ j: "来月、大阪へ転勤する【ことになりました】。", z: "决定下个月调去大阪。" }, { j: "会議は来週に延期する【ことになりました】。", z: "会议决定延期到下周。" }], n: "“不是我自己决定的”是核心语感；自己决定用ことにする。" },
+    { id: "c7-08", star: 1, p: "～つもりだ", m: "打算……（主观意志）。", f: "V辞书形／Vない＋つもりだ", ex: [{ j: "来年、日本へ留学する【つもりです】。", z: "打算明年去日本留学。" }, { j: "もうタバコは吸わない【つもりです】。", z: "打算不再吸烟了。" }], n: "「つもりだった」＝本来打算（没实现）；「つもりはない」＝没有……的打算。" },
+    { id: "c7-09", star: 1, p: "～予定だ", m: "预定……（客观日程、计划）。", f: "V辞书形／Nの＋予定だ", ex: [{ j: "会議は３時に終わる【予定です】。", z: "会议预定三点结束。" }, { j: "来週、出張の【予定】です。", z: "下周预定出差。" }], n: "比「つもり」更客观，常用于工作、公共日程。" },
+    { id: "c7-10", star: 1, p: "～ようと思っている", m: "我（一直）想……、打算……。", f: "V意志形＋と思っている", ex: [{ j: "夏休みに国へ帰ろう【と思っています】。", z: "我想暑假回国。" }], n: "「～ようと思う」＝当场下决心；「～ようと思っている」＝一直有这个打算。" },
+    { id: "c7-11", star: 0, p: "～ようとしない", m: "（别人）不肯……、不想……。", f: "V意志形＋としない", ex: [{ j: "弟は全然勉強し【ようとしない】。", z: "弟弟完全不肯学习。" }], n: "主语是第三人称；用于第一人称不自然。" },
+    { id: "c7-12", star: 0, p: "～てほしい", m: "希望（别人）做……。", f: "Vて＋ほしい", ex: [{ j: "もう少し静かにし【てほしい】です。", z: "希望你们再安静一点。" }], n: "主语是“希望的对象”，用「に」：あなたに来てほしい。" },
+    { id: "c7-13", star: 0, p: "～がる／～たがる", m: "（第三人称）表现出想……的样子。", f: "い形（去い）／Vます形＋がる・たがる", ex: [{ j: "子どもは新しいおもちゃを欲し【がって】います。", z: "孩子很想要新玩具。" }, { j: "妹は映画に行き【たがって】います。", z: "妹妹想去看电影。" }], n: "第一人称用「ほしい／たい」，第三人称用「ほしがる／たがる」。", star2: 0 }
+  ]
+});
+
+/* ---- data-7.js ---- */
+/* N4 语法速查 · 数据分片 7：比较・程度・评价・难辨表达 */
+window.N4_DATA = window.N4_DATA || { chapters: [], quiz: [] };
+
+window.N4_DATA.chapters.push(
+{
+  id: "c8",
+  no: "08",
+  title: "比较・程度・评价",
+  subtitle: "より・のほうが・ほど・すぎる・やすい／にくい：把“程度”说准",
+  intro: "这一章是“形容词＋句型”的组合拳。重点是三组：①比较（より／のほうが／ほど～ない）；②程度（すぎる／くらい／ほど／さ）；③难易（やすい／にくい）。考试里常在同一题里放两个看起来都通的选项，靠的就是这些细微差别。",
+  tips: [
+    "AはBより＋形容词＝A比B……。",
+    "AよりBのほうが＋形容词＝比起A，B更……（强调B）。",
+    "AはBほど＋形容词＋ない＝A不如B那么……。",
+    "すぎる：客观“过度”；やすい／にくい：客观难易；っぽい：主观 impression。",
+    "さ：把形容词变成名词（高さ、便利さ、面白さ）。"
+  ],
+  items: [
+    { id: "c8-01", star: 1, p: "AはBより～", m: "A 比 B……。", f: "A は B ＋より＋い形／な形", ex: [{ j: "この本はあの本【より】面白いです。", z: "这本书比那本有趣。" }], n: "否定比较用「ほど」：この本はあの本ほど面白くない。" },
+    { id: "c8-02", star: 1, p: "AよりBのほうが～", m: "比起 A，B 更……。", f: "A より B のほうが＋形容词", ex: [{ j: "夏【より】冬【のほうが】好きです。", z: "比起夏天，我更喜欢冬天。" }], n: "问“哪个更……”：AとBとどちらが～ですか。" },
+    { id: "c8-03", star: 1, p: "AはBほど～ない", m: "A 不如 B 那么……。", f: "A は B ＋ほど＋形容词否定", ex: [{ j: "今日は昨日【ほど】寒くないです。", z: "今天不如昨天冷。" }], n: "ほど前接名词；否定必须是形容词否定。" },
+    { id: "c8-04", star: 1, p: "～くらい／～ぐらい", m: "大约；到……的程度；“至少……”。", f: "数量词＋くらい／V普通形＋くらい", ex: [{ j: "駅まで10分【くらい】です。", z: "到车站大约十分钟。" }, { j: "泣きたい【くらい】悔しいです。", z: "后悔得想哭。" }], n: "「～くらいなら」＝与其……还不如……。" },
+    { id: "c8-05", star: 1, p: "～ほど", m: "到……的程度；越……越……。", f: "N／V普通形＋ほど", ex: [{ j: "死ぬ【ほど】疲れました。", z: "累得要死。" }, { j: "見れ【ば】見る【ほど】、好きになります。", z: "越看越喜欢。" }], n: "「～ば～ほど」是固定句型：早ければ早いほどいい。" },
+    { id: "c8-06", star: 0, p: "～だけ", m: "只、仅；到……的程度。", f: "N／V普通形＋だけ", ex: [{ j: "ある【だけ】のお金を使いました。", z: "把所有的钱都花光了。" }], n: "「～だけあって」＝不愧是……；「～だけに」＝正因为……。" },
+    { id: "c8-07", star: 0, p: "～も（数量强调）", m: "竟有……之多（强调数量大）。", f: "数量词＋も", ex: [{ j: "彼は本を100冊【も】持っています。", z: "他竟然有 100 本书。" }], n: "与「しか～ない」（只有这么少）形成对照。" },
+    { id: "c8-08", star: 0, p: "～さ", m: "把形容词名词化：……度、……之处。", f: "い形（去い）／な形＋さ", ex: [{ j: "このビルの高【さ】は300メートルです。", z: "这栋楼的高度是 300 米。" }], n: "「～み」多表感觉、状态（重み、弱み），「さ」更客观可测量。" },
+    { id: "c8-09", star: 1, p: "～すぎる", m: "过于……、……过头了。", f: "Vます形（去ます）／い形（去い）／な形＋すぎる", ex: [{ j: "この問題は難し【すぎます】。", z: "这个问题太难了。" }, { j: "食べ【すぎて】、おなかが痛いです。", z: "吃太多了，肚子疼。" }], n: "いい→よすぎる；ない→なさすぎる。" },
+    { id: "c8-10", star: 1, p: "～やすい／～にくい", m: "容易……／难以……。", f: "Vます形（去ます）＋やすい／にくい", ex: [{ j: "この本は読み【やすい】です。", z: "这本书容易读。" }, { j: "この字は小さくて読み【にくい】です。", z: "这个字太小，难以辨认。" }], n: "やすい／にくい按い形容词变化：読みやすかった。" },
+    { id: "c8-11", star: 0, p: "～ばかりでなく", m: "不仅……而且……。", f: "V普通形／N＋ばかりでなく", ex: [{ j: "彼は英語【ばかりでなく】、中国語も話せます。", z: "他不仅会说英语，还会说中文。" }], n: "后项常配「も／まで」；口语用「だけでなく」。" },
+    { id: "c8-12", star: 1, p: "～だけでなく", m: "不仅……而且……。", f: "V普通形／N＋だけでなく", ex: [{ j: "この店は安い【だけでなく】、おいしいです。", z: "这家店不仅便宜，而且好吃。" }], n: "与「ばかりでなく」基本同义，更口语。" },
+    { id: "c8-13", star: 0, p: "～さえ", m: "连……都……（极端举例）。", f: "N（＋で）さえ／Vます形（去ます）＋さえ", ex: [{ j: "ひらがな【さえ】書けません。", z: "连平假名都不会写。" }], n: "「～さえ～ば」＝只要……就……。" },
+    { id: "c8-14", star: 0, p: "～こそ", m: "正是……、唯有……（强调）。", f: "N＋こそ", ex: [{ j: "今年【こそ】合格したいです。", z: "今年一定要考过。" }], n: "常与「～からこそ」「～てこそ」搭配。" },
+    { id: "c8-15", star: 0, p: "～として", m: "作为……（身份、资格）。", f: "N＋として", ex: [{ j: "留学生【として】日本に来ました。", z: "作为留学生来到日本。" }], n: "「～としては」＝从……的立场来说。" },
+    { id: "c8-16", star: 0, p: "～として", m: "作为……（身份、资格）。", f: "N＋として", ex: [{ j: "留学生【として】日本に来ました。", z: "作为留学生来到日本。" }], n: "「～としては」＝从……的立场来说。" },
+    { id: "c8-17", star: 0, p: "～わりに（は）", m: "与……相比（却）；虽然……但意外地……。", f: "V普通形／Nの＋わりに", ex: [{ j: "この店は高い【わりに】、おいしくないです。", z: "这家店虽然贵，却不好吃。" }], n: "带“出乎意料”的评价，后项多与预想相反。" },
+    { id: "c8-18", star: 0, p: "～くせに", m: "明明……却……（带责备、轻视）。", f: "V普通形／Nの＋くせに", ex: [{ j: "知っている【くせに】、教えてくれません。", z: "明明知道，却不告诉我。" }], n: "语气比「のに」更强、更不客气，慎对上级使用。" },
+    { id: "c8-19", star: 0, p: "～おかげで／～せいで", m: "多亏……（好结果）／都怪……（坏结果）。", f: "V普通形／Nの＋おかげで・せいで", ex: [{ j: "先生の【おかげで】、合格しました。", z: "多亏老师，我考过了。" }, { j: "雨の【せいで】、試合が中止になった。", z: "都怪下雨，比赛取消了。" }], n: "おかげで也可用于反讽；せいで只用于坏结果。" }
+  ]
+});
+
+/* ---- data-8.js ---- */
+/* N4 语法速查 · 数据分片 8：难辨表达 */
+window.N4_DATA = window.N4_DATA || { chapters: [], quiz: [] };
+
+window.N4_DATA.chapters.push(
+{
+  id: "c9",
+  no: "09",
+  title: "易混表达（阅读・语法题高频）",
+  subtitle: "わけ／もの／こと／気／によって：看得懂，才做对题",
+  intro: "这些句型在 N4 阅读和“文法形式判断”里反复出现。它们大多不能直译成一个中文词，学法是“记一个语感 + 一个典型例句”。本章条目按“否定—说明—习惯—感觉—手段”排列。",
+  tips: [
+    "わけではない＝部分否定（并不是说全都……）；わけがない＝不可能；わけだ＝难怪、自然得出。",
+    "ものだ＝普遍道理/回忆/感慨；ことだ＝建议、感叹。",
+    "気がする＝感觉好像；気になる＝在意、挂心；気に入る＝喜欢、中意。",
+    "によって＝由于/根据/由……（三种）；によると＝信息来源。",
+    "にとって＝从……立场看；に対して＝对……（对象/对比）；について＝关于。"
+  ],
+  items: [
+    { id: "c9-01", star: 1, p: "～わけではない", m: "并不是……（部分否定）。", f: "V普通形／い形／な形な／Nの＋わけではない", ex: [{ j: "日本語がわからない【わけではありません】。", z: "并不是不懂日语。" }], n: "常与「別に／特に」呼应；比全面否定更委婉。" },
+    { id: "c9-02", star: 1, p: "～わけがない", m: "不可能……（逻辑上没道理）。", f: "V普通形／い形／な形な／Nの＋わけがない", ex: [{ j: "こんなに難しい問題、子どもにわかる【わけがない】。", z: "这么难的题，孩子不可能懂。" }], n: "与「はずがない」近义；わけがない更口语、更有“哪有这种道理”的语气。" },
+    { id: "c9-03", star: 1, p: "～わけだ", m: "难怪……；也就是说……（自然得出的结论）。", f: "V普通形／い形／な形な／Nの＋わけだ", ex: [{ j: "10年も日本に住んでいたんですか。日本語が上手な【わけです】ね。", z: "在日本住了十年啊，难怪日语这么好。" }], n: "常与「だから／なるほど」呼应；「わけではない」是它的否定版。" },
+    { id: "c9-04", star: 0, p: "～ことだ", m: "（忠告）最好……；真是……啊（感叹）。", f: "V辞书形／Vない＋ことだ", ex: [{ j: "早く寝る【ことです】。", z: "最好早点睡。" }], n: "忠告用法多对平辈、晚辈；「なんと～ことか」是感叹句型。" },
+    { id: "c9-05", star: 0, p: "～ものだ", m: "（普遍道理）本来就……；回忆“过去常……”。", f: "V辞书形／Vた＋ものだ", ex: [{ j: "人は誰でも失敗する【ものだ】。", z: "人谁都会失败。" }, { j: "子どものころ、よくここで遊んだ【ものだ】。", z: "小时候常在这里玩。" }], n: "「～ものではない」＝不应该……（劝诫）。" },
+    { id: "c9-06", star: 1, p: "～気がする", m: "感觉好像……、总觉得……。", f: "V普通形／N＋気がする", ex: [{ j: "どこかで会った【気がします】。", z: "总觉得在哪儿见过。" }], n: "与「ような気がする」几乎同义，后者更委婉。" },
+    { id: "c9-07", star: 0, p: "～気になる", m: "在意、挂心、成了心事。", f: "N／V普通形＋のが気になる", ex: [{ j: "試験の結果が【気になります】。", z: "很在意考试结果。" }], n: "与「気にする」（介意、放在心上，多否定：気にしないで）区分。" },
+    { id: "c9-08", star: 0, p: "～気に入る", m: "喜欢、中意（对物品、人）。", f: "N＋が気に入る", ex: [{ j: "このデザインが【気に入りました】。", z: "我很喜欢这个设计。" }], n: "比「好き」更强调“一眼看中、合心意”。" },
+    { id: "c9-09", star: 1, p: "～によって", m: "由于（原因）；根据（不同）；由（某人做）。", f: "N＋によって", ex: [{ j: "事故【によって】、電車が遅れました。", z: "由于事故，电车晚点了。" }, { j: "国【によって】、習慣が違います。", z: "国家不同，习惯也不同。" }], n: "被动句里“由某人创造”用によって：この絵はピカソによって描かれた。" },
+    { id: "c9-10", star: 1, p: "～によると", m: "根据……（信息来源）。", f: "N＋によると＋～そうだ／らしい／という", ex: [{ j: "天気予報【によると】、明日は晴れるそうです。", z: "据天气预报，明天是晴天。" }], n: "句末必须有传闻表达，不能单独用。「～の話では」更口语。" },
+    { id: "c9-11", star: 1, p: "～について", m: "关于……。", f: "N＋について", ex: [{ j: "日本の歴史【について】調べています。", z: "正在查关于日本历史的资料。" }], n: "「についての＋N」＝关于……的……。" },
+    { id: "c9-12", star: 1, p: "～にとって", m: "对……来说（从某人立场看）。", f: "N＋にとって", ex: [{ j: "私【にとって】、家族が一番大切です。", z: "对我来说，家人最重要。" }], n: "后面多接评价性形容词；不能用于“对某物的动作”。" },
+    { id: "c9-13", star: 1, p: "～に対して", m: "对……（态度、对象）；与……相对。", f: "N＋に対して", ex: [{ j: "先生【に対して】、失礼なことを言いました。", z: "对老师说了失礼的话。" }], n: "对比用法：Aは～、それに対してBは～。" },
+    { id: "c9-14", star: 0, p: "～どころか", m: "哪里是……、非但……反而……。", f: "V普通形／N＋どころか", ex: [{ j: "漢字【どころか】、ひらがなも書けません。", z: "别说汉字了，连平假名都不会写。" }], n: "后项比前项程度更极端，常带否定或反预期。" },
+    { id: "c9-15", star: 0, p: "～ながらも", m: "虽然……但是……（书面逆接）。", f: "Vます形／い形／な形／N＋ながらも", ex: [{ j: "狭い【ながらも】、自分の部屋があります。", z: "虽然小，但有自己房间。" }], n: "比「のに」客观、书面；口语少用。" },
+    { id: "c9-16", star: 0, p: "～つもりだった", m: "本来打算……（实际没做）。", f: "V辞书形／Vない＋つもりだった", ex: [{ j: "行く【つもりでした】が、行けませんでした。", z: "本来打算去，但没能去。" }], n: "与「つもりだ」（现在打算）的时态区别是考点。" },
+    { id: "c9-17", star: 1, p: "～こと／～の（名词化）", m: "把句子变成名词：……这件事。", f: "V普通形＋こと／の", ex: [{ j: "毎日運動する【こと】は体にいいです。", z: "每天运动对身体好。" }, { j: "彼が来た【の】を知りませんでした。", z: "我不知道他来过。" }], n: "固定搭配：～ことができる・ことがある・ことにする／～のが好き・のを忘れる・のは～だ。" }
+  ]
+},
+{
+  id: "c10",
+  no: "10",
+  title: "会话表现（口语・听力高频）",
+  subtitle: "んです・ちゃう・なきゃ・っけ：听懂日本人日常在说什么",
+  intro: "N4 听力里最“抓不住”的往往不是生词，而是缩短形和语气。本章是“把教科书日语翻译成生活日语”的一章：听到「なきゃ」就是「なければ」、「ちゃった」就是「てしまった」、「っけ」是在回忆确认。",
+  tips: [
+    "んです／のです：说明原因、请求解释，比普通句更有“请告诉我背景”的语气。",
+    "ちゃう／じゃう＝てしまう；とく＝ておく；なきゃ／なくちゃ＝なければ。",
+    "っけ：向自己或对方确认“是……来着？”。",
+    "でしょ（升调）：寻求同意，“对吧？”。"
+  ],
+  items: [
+    { id: "c10-01", star: 1, p: "～んです／～のです", m: "解释原因、说明情况；也用于追问“到底为什么”。", f: "V普通形／い形／な形な／Nな＋んです", ex: [{ j: "どうして遅れた【んですか】。…バスが来なかった【んです】。", z: "为什么迟到了？……因为公交车没来。" }], n: "「んです」比「です」更口语、更带感情；「のです」偏书面。" },
+    { id: "c10-02", star: 1, p: "～んですが", m: "（铺垫）……是这样的……（引出请求或问题）。", f: "普通形＋んですが／んですけど", ex: [{ j: "すみません、駅へ行きたい【んですが】、道を教えてください。", z: "不好意思，我想去车站，能告诉我怎么走吗？" }], n: "不把话说完，留余地，是日语请求的礼貌铺垫。" },
+    { id: "c10-03", star: 1, p: "～ていただけませんか", m: "能不能请您……（很客气的请求）。", f: "Vて＋いただけませんか", ex: [{ j: "この書類をコピーして【いただけませんか】。", z: "能请您复印一下这份文件吗？" }], n: "礼貌度：てください＜てくれませんか＜ていただけませんか。" },
+    { id: "c10-04", star: 1, p: "～てくれませんか", m: "能帮我……吗？（普通礼貌请求）。", f: "Vて＋くれませんか", ex: [{ j: "ちょっと手伝って【くれませんか】。", z: "能帮我一下吗？" }], n: "对平辈、同事、朋友用；对上级改用「ていただけませんか」。" },
+    { id: "c10-05", star: 1, p: "～ませんか／～ましょう", m: "要不要……？（邀请）／……吧（提议）。", f: "Vます（去ます）＋ませんか／ましょう", ex: [{ j: "一緒に昼ご飯を食べ【ませんか】。", z: "要不要一起吃午饭？" }, { j: "駅で待ち【ましょう】。", z: "在车站等吧。" }], n: "「ませんか」把决定权交给对方，更礼貌；「ましょう」是主动提议。" },
+    { id: "c10-06", star: 1, p: "～ましょうか", m: "我帮您……吧？／我们一起……吧？", f: "Vます（去ます）＋ましょうか", ex: [{ j: "荷物を持ち【ましょうか】。", z: "我帮您拿行李吧？" }], n: "既可以“提供服务”，也可以“提议共同行动”，靠语境判断。" },
+    { id: "c10-07", star: 1, p: "～ちゃう／～じゃう", m: "＝てしまう／でしまう（口语）。", f: "Vて＋ちゃう／Vで＋じゃう", ex: [{ j: "ケーキを全部食べ【ちゃった】。", z: "把蛋糕全吃光了。" }], n: "听力里极高频；「～ちゃった」常带“糟糕/不小心”的语气。" },
+    { id: "c10-08", star: 1, p: "～なきゃ／～なくちゃ", m: "＝なければならない／なくては（口语）。", f: "Vない（去ない）＋きゃ／Vない（去ない）＋くちゃ", ex: [{ j: "もう行か【なきゃ】。", z: "得走了。" }], n: "「なきゃ」也可表“不……的话就不行”：もっと勉強しなきゃ。" },
+    { id: "c10-09", star: 1, p: "～とく／～どく", m: "＝ておく／でおく（口语）。", f: "Vて＋とく／Vで＋どく", ex: [{ j: "先に予約し【とく】ね。", z: "我先预约好哦。" }], n: "「～といて」＝ておいて：窓、開けといて。" },
+    { id: "c10-10", star: 0, p: "～っけ", m: "（回忆确认）……来着？", f: "普通形＋っけ（常接た形、んだ）", ex: [{ j: "明日の会議、何時からだ【っけ】。", z: "明天的会议是几点来着？" }], n: "对自己或亲近的人用，不能对上级用。" },
+    { id: "c10-11", star: 0, p: "～かな／～かしら", m: "（自言自语）……吧、……吗。", f: "普通形＋かな／かしら", ex: [{ j: "明日は晴れる【かな】。", z: "明天会晴吗？" }], n: "「かしら」偏女性、稍旧；疑问词＋かな 也可表不确定。" },
+    { id: "c10-12", star: 0, p: "～でしょ（升调）", m: "……对吧？（寻求同意，口语）。", f: "普通形＋でしょ", ex: [{ j: "この店、安い【でしょ】。", z: "这家店很便宜吧？" }], n: "「でしょう」的口语缩短；升调确认，降调推测。" },
+    { id: "c10-13", star: 0, p: "～っていうか", m: "该怎么说呢……、不如说……（修正、换说法）。", f: "普通形＋っていうか", ex: [{ j: "嫌い【っていうか】、苦手なだけ。", z: "与其说讨厌，不如说不擅长。" }], n: "口语填充词，听力里常作“重新措辞”的信号。" },
+    { id: "c10-14", star: 0, p: "～というより", m: "与其说……不如说……。", f: "普通形／N＋というより", ex: [{ j: "彼は先生【というより】、友だちです。", z: "他与其说是老师，不如说是朋友。" }], n: "后项是说话人认为更准确的说法。" },
+    { id: "c10-15", star: 0, p: "～てごらん", m: "（上对下）试着……看看。", f: "Vて＋ごらん", ex: [{ j: "この薬を飲ん【でごらん】。", z: "试试吃这个药。" }], n: "父母对孩子、老师对学生用；比「てみて」更柔和、带有居高临下的亲近感。" },
+    { id: "c10-16", star: 0, p: "～ないで（请求・状态）", m: "请不要……；不……就……。", f: "Vない＋で", ex: [{ j: "ここに入ら【ないで】ください。", z: "请不要进入这里。" }, { j: "傘を持た【ないで】出かけました。", z: "没带伞就出门了。" }], n: "「ないでください」是标准礼貌否定请求，语气比「てはいけない」温和。" },
+    { id: "c10-17", star: 0, p: "～なくて（原因・并列）", m: "因为不……；不……而……。", f: "Vない／い形（去い）／な形・N＋でなくて", ex: [{ j: "時間が【なくて】、昼ご飯が食べられませんでした。", z: "因为没时间，没能吃午饭。" }], n: "なくて前是原因、理由；ないで前是“没做A而做B”，注意区分。" }
+  ]
+});
+
+/* ---- data-9.js ---- */
+/* N4 语法速查 · 自测题库（40 题，每题唯一答案） */
+window.N4_DATA = window.N4_DATA || { chapters: [], quiz: [] };
+
+window.N4_DATA.quiz.push(
+{ q: "毎朝、コーヒーを飲ん____から、会社へ行きます。", a: ["で", "て", "だ", "に"], k: 0, z: "每天早上喝完咖啡后去公司。", e: "「Vてから」＝……之后（再做）；「飲んで」是「飲む」的て形。" },
+{ q: "雨が降っ____、試合は中止です。", a: ["ても", "たら", "ながら", "ば"], k: 1, z: "如果下雨，比赛就取消。", e: "具体条件用「たら」；「ても」＝即使，语义相反。" },
+{ q: "春になる____、桜が咲きます。", a: ["と", "たら", "なら", "ても"], k: 0, z: "一到春天樱花就开。", e: "自然规律、必然结果用「と」，后项不能是意志/请求。" },
+{ q: "安けれ____、買います。", a: ["たら", "なら", "ば", "と"], k: 2, z: "如果便宜就买。", e: "い形容词条件形：安い→安ければ。" },
+{ q: "日本へ行く____、新幹線が便利です。", a: ["と", "ば", "たら", "なら"], k: 3, z: "如果去日本，新干线很方便。", e: "承接对方话题、给建议用「なら」。" },
+{ q: "母は弟に部屋を____。", a: ["そうじした", "そうじさせた", "そうじされた", "そうじできた"], k: 1, z: "妈妈让弟弟打扫房间。", e: "使役形：する→させる；被使役者用「に」。" },
+{ q: "私は友だちに本を____。", a: ["もらった", "くれた", "あげた", "いただいた"], k: 2, z: "我给了朋友一本书。", e: "“我→别人”用あげる；もらう是“得到”，くれる是“别人给我”。" },
+{ q: "友だちが引っ越しを手伝っ____。", a: ["てあげた", "てもらった", "てくれた", "てしまった"], k: 2, z: "朋友帮我搬了家。", e: "别人为我做→てくれる；若说“我请朋友帮忙”则用てもらった。" },
+{ q: "ここに座っ____ですか。", a: ["てもいい", "てはいけない", "なくてもいい", "なければならない"], k: 0, z: "可以坐这里吗？", e: "请求许可：～てもいいですか。" },
+{ q: "明日は来____いいです。", a: ["なくても", "なければ", "ないで", "なくて"], k: 0, z: "明天不来也可以。", e: "～なくてもいい＝不……也可以。" },
+{ q: "毎日、薬を飲ま____なりません。", a: ["なくては", "ないで", "なくても", "ないと"], k: 0, z: "必须每天吃药。", e: "～なくてはならない／～なければならない＝必须。" },
+{ q: "音楽を聞き____勉強します。", a: ["ながら", "つつ", "あいだ", "うちに"], k: 0, z: "一边听音乐一边学习。", e: "Vます形（去ます）＋ながら＝同时进行。" },
+{ q: "大学に受かる____、毎日勉強しています。", a: ["ように", "ために", "のに", "そうに"], k: 1, z: "为了考上大学，每天学习。", e: "意志性目的用「ために」；「ように」前多接可能形/ない形。" },
+{ q: "日本語が話せる____なりました。", a: ["ことに", "そうに", "ように", "ために"], k: 2, z: "变得会说日语了。", e: "能力、状态的变化：～ようになる。" },
+{ q: "今日から走る____しました。", a: ["ことに", "ように", "そうに", "ために"], k: 0, z: "决定从今天开始跑步。", e: "自己决定：～ことにする。" },
+{ q: "明日は雨____。", a: ["かもしれません", "にちがいありません", "はずがありません", "わけがありません"], k: 0, z: "明天也许会下雨。", e: "可能性较低、不确定用「かもしれない」。" },
+{ q: "あの人がそんなことをする____。", a: ["はずだ", "はずがない", "にちがいない", "かもしれない"], k: 1, z: "那个人不可能做那种事。", e: "强烈否定推测：～はずがない。" },
+{ q: "天気予報によると、明日は雪が降る____。", a: ["そうです", "らしいです", "ようです", "みたいです"], k: 0, z: "据天气预报，听说明天会下雪。", e: "「～によると」呼应传闻的「～そうだ」，这是固定搭配。" },
+{ q: "このケーキはおいし____です。", a: ["そう", "らしい", "よう", "みたい"], k: 0, z: "这个蛋糕看起来很好吃。", e: "様態のそうだ：い形容词去い＋そう（おいしい→おいしそう）。" },
+{ q: "食べ____、おなかが痛いです。", a: ["すぎて", "やすくて", "にくくて", "そうで"], k: 0, z: "吃太多了，肚子疼。", e: "Vます形（去ます）＋すぎる＝过度。" },
+{ q: "この本は読み____です。", a: ["にくい", "やすい", "すぎる", "そう"], k: 1, z: "这本书容易读。", e: "Vます形（去ます）＋やすい＝容易……。" },
+{ q: "お金が千円____ありません。", a: ["だけ", "しか", "ほど", "ぐらい"], k: 1, z: "只有一千日元。", e: "しか＋否定＝只有（强调少）。" },
+{ q: "見る____で、買いません。", a: ["しか", "ほど", "だけ", "ばかり"], k: 2, z: "只是看看，不买。", e: "だけ＝只、仅；しか必须接否定。" },
+{ q: "金曜日____出してください。", a: ["まで", "までに", "までで", "から"], k: 1, z: "请在星期五之前提交。", e: "期限用「までに」；「まで」是持续到某时。" },
+{ q: "温かい____食べてください。", a: ["あいだに", "うちに", "ながら", "ところに"], k: 1, z: "请趁热吃。", e: "趁着状态没变：～うちに。" },
+{ q: "私が留守の____、荷物が届きました。", a: ["あいだ", "あいだに", "うちに", "ながら"], k: 1, z: "我不在的时候，包裹送到了。", e: "期间内发生某瞬间动作→あいだに。" },
+{ q: "今から出かける____です。", a: ["ところ", "ばかり", "つもり", "はず"], k: 0, z: "正要出门。", e: "V辞书形＋ところだ＝正要……。" },
+{ q: "財布を落とし____。", a: ["ておきました", "てしまいました", "てみました", "てありました"], k: 1, z: "把钱包弄丢了。", e: "てしまう＝完了/遗憾。" },
+{ q: "先に予約し____。", a: ["ておきます", "てしまいます", "てみます", "てあります"], k: 0, z: "先预约好。", e: "ておく＝为之后做准备。" },
+{ q: "窓が開け____。", a: ["ています", "てあります", "ておきます", "てしまいます"], k: 1, z: "窗户开着（有人特意打开的）。", e: "他动词＋てある＝有意做完、结果保留。" },
+{ q: "この料理を食べ____ください。", a: ["てみて", "ておいて", "てしまって", "てあって"], k: 0, z: "请尝尝这道菜。", e: "てみる＝试着做。" },
+{ q: "山田さんが駅まで送っ____。", a: ["てあげました", "てもらいました", "てくれました", "ておきました"], k: 2, z: "山田送我到车站。", e: "别人为我做→てくれる。" },
+{ q: "先生に作文を直し____。", a: ["てあげました", "てもらいました", "てくれました", "てしまいました"], k: 1, z: "请老师帮我改了作文。", e: "我请/得到别人做→てもらう（更礼貌：ていただく）。" },
+{ q: "弟の宿題を見____。", a: ["てあげました", "てもらいました", "てくれました", "てありました"], k: 0, z: "我帮弟弟看了作业。", e: "我为别人做→てあげる。" },
+{ q: "ここで写真を撮っ____。", a: ["てもいい", "てはいけません", "なくてもいい", "ておきます"], k: 1, z: "这里不可以拍照。", e: "禁止：～てはいけない。" },
+{ q: "傘を持って来____。", a: ["ばよかった", "なければよかった", "てよかった", "てもよかった"], k: 0, z: "早知道就带伞来了。", e: "后悔“没做”：～ばよかった。" },
+{ q: "どうして遅れた____か。", a: ["の", "ん", "こと", "もの"], k: 1, z: "为什么迟到了？", e: "「～んですか」＝追问原因、要求说明。" },
+{ q: "明日は晴れる____。", a: ["でしょう", "らしい", "そう", "はず"], k: 0, z: "明天大概会晴吧。", e: "推测：～でしょう（降调表推测，升调表确认）。" },
+{ q: "そんなに勉強したんだから、合格する____。", a: ["かもしれません", "はずがない", "はずです", "そうです"], k: 2, z: "那么用功，应该能考上。", e: "有根据的判断：～はずだ；「はずがない」语义相反。" },
+{ q: "先生____相談してから、決めます。", a: ["を", "で", "に", "が"], k: 2, z: "先和老师商量再决定。", e: "「（人）に相談する」是固定搭配，用に表示商量的对象。" }
+);
+
+/* ========== 注音词表（最长匹配；未收录的汉字保持原样） ========== */
+const READINGS = {
+  "日本語":"にほんご","日本人":"にほんじん","日本":"にほん","毎日":"まいにち","毎朝":"まいあさ",
+  "明日":"あした","今日":"きょう","昨日":"きのう","来年":"らいねん","来月":"らいげつ","来週":"らいしゅう","今年":"ことし",
+  "先生":"せんせい","学生":"がくせい","大学":"だいがく","学校":"がっこう","留学生":"りゅうがくせい","留学":"りゅうがく",
+  "私":"わたし","彼女":"かのじょ","彼":"かれ","友だち":"ともだち","家族":"かぞく","母":"はは","父":"ちち",
+  "兄":"あに","弟":"おとうと","妹":"いもうと","子ども":"こども","一人":"ひとり","自分":"じぶん","人":"ひと",
+  "田中":"たなか","山田":"やまだ","大阪":"おおさか","東京":"とうきょう","富士山":"ふじさん","中国語":"ちゅうごくご","英語":"えいご",
+  "駅":"えき","電車":"でんしゃ","新幹線":"しんかんせん","車":"くるま","自転車":"じてんしゃ","道":"みち",
+  "会社":"かいしゃ","社長":"しゃちょう","仕事":"しごと","会議":"かいぎ","出張":"しゅっちょう","転勤":"てんきん","受付":"うけつけ",
+  "店":"みせ","図書館":"としょかん","公園":"こうえん","部屋":"へや","家":"いえ","壁":"かべ","窓":"まど","外":"そと",
+  "本":"ほん","辞書":"じしょ","新聞":"しんぶん","紙":"かみ","手紙":"てがみ","書類":"しょるい","作文":"さくぶん","宿題":"しゅくだい",
+  "名前":"なまえ","写真":"しゃしん","映画":"えいが","音楽":"おんがく","歌":"うた","電話":"でんわ","荷物":"にもつ","財布":"さいふ",
+  "傘":"かさ","薬":"くすり","服":"ふく","地図":"ちず","料理":"りょうり","水":"みず","氷":"こおり","木":"き",
+  "花":"はな","桜":"さくら","鳥":"とり","川":"かわ","雨":"あめ","雪":"ゆき",
+  "春":"はる","夏":"なつ","秋":"あき","冬":"ふゆ","朝":"あさ","昼":"ひる","夜":"よる","今":"いま","時間":"じかん",
+  "金曜日":"きんようび","日曜日":"にちようび","月曜日":"げつようび","何時":"なんじ","３時間":"さんじかん","10分":"じゅっぷん","30分":"さんじゅっぷん",
+  "勉強":"べんきょう","練習":"れんしゅう","試験":"しけん","授業":"じゅぎょう","問題":"もんだい","結果":"けっか",
+  "合格":"ごうかく","失敗":"しっぱい","事故":"じこ","試合":"しあい","中止":"ちゅうし","予約":"よやく","予定":"よてい","延期":"えんき",
+  "旅行":"りょこう","散歩":"さんぽ","朝ご飯":"あさごはん","昼ご飯":"ひるごはん","ご飯":"ごはん",
+  "食べ":"たべ","飲み":"のみ","飲ま":"のま","飲ん":"のん","見":"み","読み":"よみ","読みます":"よみます","書き":"かき","書い":"かい",
+  "行き":"いき","行く":"いく","行っ":"いっ","来":"き","帰り":"かえり","帰っ":"かえっ","出かけ":"でかけ","出し":"だし","出":"で",
+  "入り":"はいり","入ら":"はいら","押し":"おし","押す":"おす","待ち":"まち","待っ":"まっ","買い":"かい","買っ":"かっ",
+  "作り":"つくり","使え":"つかえ","使い":"つかい","持ち":"もち","持っ":"もっ","取り":"とり","切り":"きり","洗っ":"あらっ",
+  "開け":"あけ","開い":"あい","座っ":"すわっ","走る":"はしる","歩い":"あるい","飛び":"とび","登っ":"のぼっ","降り":"ふり","降っ":"ふっ",
+  "起き":"おき","寝":"ね","寝坊":"ねぼう","働き":"はたらき","働い":"はたら","休み":"やすみ","遊び":"あそび","泣き":"なき","死ぬ":"しぬ",
+  "知っ":"しっ","知ら":"しら","思い":"おもい","言い":"いい","言っ":"いっ","話せ":"はなせ","話し":"はなし","聞き":"きき","聞い":"きい",
+  "教え":"おしえ","習う":"ならう","覚え":"おぼえ","忘れ":"わすれ","決め":"きめ","相談":"そうだん","送っ":"おくっ","届き":"とどき",
+  "返し":"かえし","落とし":"おとし","会っ":"あっ","会い":"あい","違う":"ちがう","始め":"はじめ","終わ":"おわ","変わり":"かわり","変え":"かえ",
+  "増え":"ふえ","減っ":"へっ","上が":"あが","下が":"さが",
+  "早く":"はやく","遅れ":"おくれ","遅刻":"ちこく","少し":"すこし","少なく":"すくなく","高い":"たかい","高く":"たかく","安けれ":"やすけれ","安い":"やすい",
+  "新しい":"あたらしい","古い":"ふるい","長い":"ながい","短い":"みじかい","広い":"ひろい","狭い":"せまい","重い":"おもい","軽い":"かるい",
+  "強い":"つよい","弱い":"よわい","難しい":"むずかしい","優しい":"やさしい","良い":"よい","悪い":"わるい","暑い":"あつい","寒い":"さむい",
+  "暖かい":"あたたかい","温かい":"あたたかい","涼しい":"すずしい","熱い":"あつい","冷たい":"つめたい","痛い":"いたい","嬉しい":"うれしい",
+  "悲しい":"かなしい","寂しい":"さびしい","怖い":"こわい","楽しい":"たのしい","面白い":"おもしろい","便利":"べんり","不便":"ふべん",
+  "上手":"じょうず","下手":"へた","苦手":"にがて","大切":"たいせつ","大丈夫":"だいじょうぶ","元気":"げんき","静か":"しずか",
+  "忙しい":"いそがしい","美しい":"うつくしい","若い":"わかい","白い":"しろい","黒い":"くろい","赤い":"あかい","青い":"あおい",
+  "気":"き","気持ち":"きもち","天気":"てんき","天気予報":"てんきよほう","電気":"でんき","人口":"じんこう","物価":"ぶっか","習慣":"しゅうかん",
+  "文句":"もんく","顔":"かお","手":"て","歯":"は","体":"からだ","心":"こころ","夢":"ゆめ","歴史":"れきし","漢字":"かんじ","字":"じ",
+  "一方":"いっぽう","全部":"ぜんぶ","全然":"ぜんぜん","一緒":"いっしょ","一番":"いちばん","一生懸命":"いっしょうけんめい",
+  "必要":"ひつよう","失礼":"しつれい","記入":"きにゅう","会場":"かいじょう","番号":"ばんごう","千円":"せんえん","富士山":"ふじさん"
+};
+
+/* ========== 工具 ========== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.prototype.slice.call(r.querySelectorAll(s));
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const KEY = "n4-bunpou-v1";
+const state = { mem: {}, furi: false, starOnly: false, unmemOnly: false, open: true };
+
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || "{}");
+    if (s && s.mem) state.mem = s.mem;
+    if (s && s.furi) state.furi = true;
+  } catch (e) {}
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ mem: state.mem, furi: state.furi })); } catch (e) {} }
+
+const ALL = [];
+N4_DATA.chapters.forEach(c => c.items.forEach(it => ALL.push(Object.assign({ ch: c }, it))));
+const TOTAL = ALL.length;
+const STARRED = ALL.filter(i => i.star === 1);
+
+/* 注音渲染：先处理纯文本，再合并高亮，避免标签被切开 */
+const RKEYS = Object.keys(READINGS).sort((a, b) => b.length - a.length);
+const RMAX = RKEYS.reduce((m, k) => Math.max(m, k.length), 1);
+const KANJI = /[\u4e00-\u9fff々]/;
+function ruby(text) {
+  if (!state.furi) return esc(text);
+  const t = String(text);
+  let out = "", i = 0;
+  outer: while (i < t.length) {
+    if (KANJI.test(t[i])) {
+      for (let len = Math.min(RMAX, t.length - i); len >= 1; len--) {
+        const seg = t.substr(i, len);
+        if (READINGS[seg]) { out += "<ruby>" + esc(seg) + "<rt>" + READINGS[seg] + "</rt></ruby>"; i += len; continue outer; }
+      }
+    }
+    out += esc(t[i]);
+    i++;
+  }
+  return out;
+}
+function renderJp(s) {
+  return String(s).split(/(【[^】]*】)/).map(part => {
+    if (/^【[\s\S]*】$/.test(part)) return "<b>" + ruby(part.slice(1, -1)) + "</b>";
+    return ruby(part);
+  }).join("");
+}
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 1700);
+}
+
+/* ========== 进度 ========== */
+function memCount() { return ALL.filter(i => state.mem[i.id]).length; }
+function updateProgress() {
+  const n = memCount();
+  $("#barFill").style.width = (n / TOTAL * 100) + "%";
+  $("#barText").textContent = n + " / " + TOTAL;
+  $$(".card").forEach(c => c.classList.toggle("ok", !!state.mem[c.dataset.id]));
+  N4_DATA.chapters.forEach(ch => {
+    const done = ch.items.filter(i => state.mem[i.id]).length;
+    const el = document.querySelector('.nav-item[data-ch="' + ch.id + '"] .cnt');
+    if (el) el.textContent = done ? done + "/" + ch.items.length : ch.items.length;
+  });
+  $("#shownCount").textContent = "共 " + ALL.length + " 项，已掌握 " + n + " 项（" + Math.round(n / TOTAL * 100) + "%）";
+}
+
+/* ========== 活用总表 ========== */
+function renderConj() {
+  const cols = ["辞书形", "ます形", "て形", "た形", "ない形", "可能形", "受身形", "使役形", "使役受身", "意志形", "命令形", "条件形(ば)"];
+  const rows = [
+    ["書く", "五段", "書く", "書きます", "書いて", "書いた", "書かない", "書ける", "書かれる", "書かせる", "書かされる", "書こう", "書け", "書けば"],
+    ["飲む", "五段", "飲む", "飲みます", "飲んで", "飲んだ", "飲まない", "飲める", "飲まれる", "飲ませる", "飲まされる", "飲もう", "飲め", "飲めば"],
+    ["待つ", "五段", "待つ", "待ちます", "待って", "待った", "待たない", "待てる", "待たれる", "待たせる", "待たされる", "待とう", "待て", "待てば"],
+    ["食べる", "一段", "食べる", "食べます", "食べて", "食べた", "食べない", "食べられる", "食べられる", "食べさせる", "食べさせられる", "食べよう", "食べろ", "食べれば"],
+    ["見る", "一段", "見る", "見ます", "見て", "見た", "見ない", "見られる", "見られる", "見させる", "見させられる", "見よう", "見ろ", "見れば"],
+    ["する", "不规则", "する", "します", "して", "した", "しない", "できる", "される", "させる", "させられる", "しよう", "しろ", "すれば"],
+    ["来る", "不规则", "来る", "来ます", "来て", "来た", "来ない", "来られる", "来られる", "来させる", "来させられる", "来よう", "来い", "来れば"]
+  ];
+  $("#conjTable").innerHTML =
+    '<div class="cg-row cg-head"><div class="cg-cell">动词</div>' + cols.map(c => '<div class="cg-cell">' + c + "</div>").join("") + "</div>" +
+    rows.map(r => '<div class="cg-row">' +
+      '<div class="cg-cell cg-name">' + r[0] + "<small>" + r[1] + "</small></div>" +
+      r.slice(2).map((v, i) => '<div class="cg-cell cg-form' + (i === 0 ? " first" : "") + '">' + v + "</div>").join("") +
+    "</div>").join("");
+}
+
+/* ========== 卡片 ========== */
+function cardHTML(it, idxInCh) {
+  const exs = it.ex.map((e, i) =>
+    '<div class="ex"><span class="n">' + (it.ex.length > 1 ? (i + 1) + "." : "例") + '</span><div>' +
+    '<div class="jp">' + renderJp(e.j) + '</div><div class="zh">' + esc(e.z) + "</div></div></div>").join("");
+  return '<article class="card' + (state.mem[it.id] ? " ok" : "") + (state.open ? " open" : "") + '" id="' + it.id + '" data-id="' + it.id + '" data-ch="' + it.ch.id + '">' +
+    '<div class="card-top">' +
+      '<label class="ck" title="标记为已掌握"><input type="checkbox" data-mem="' + it.id + '"' + (state.mem[it.id] ? " checked" : "") + '></label>' +
+      '<div class="card-main"><div class="p-line"><span class="pattern">' + esc(it.p) + "</span>" +
+        (it.star === 1 ? '<span class="star">必背</span>' : "") +
+        (it.level ? '<span class="lv">' + esc(it.level) + "</span>" : "") +
+        '<span class="lv">' + String(idxInCh + 1).padStart(2, "0") + "</span>" +
+        '</div><div class="meaning">' + esc(it.m) + "</div></div>" +
+      '<span class="caret">▶</span>' +
+    "</div>" +
+    '<div class="card-body">' +
+      '<div class="form"><span class="k">接续</span><span class="v">' + esc(it.f) + "</span></div>" +
+      '<div class="exs">' + exs + "</div>" +
+      (it.n ? '<div class="note">' + esc(it.n) + "</div>" : "") +
+    "</div></article>";
+}
+function renderChapters() {
+  $("#chapters").innerHTML = N4_DATA.chapters.map(ch =>
+    '<section class="chapter" id="' + ch.id + '">' +
+      '<div class="ch-head"><div class="ch-no">' + ch.no + '</div><div>' +
+        '<div class="ch-title"><h2>' + esc(ch.title) + '</h2><span class="ch-count">' + ch.items.length + " 项</span></div>" +
+        '<div class="ch-sub">' + esc(ch.subtitle) + "</div></div></div>" +
+      '<p class="ch-intro">' + esc(ch.intro) + "</p>" +
+      '<div class="tips">' + ch.tips.map(t => "<span>" + esc(t) + "</span>").join("") + "</div>" +
+      '<div class="cards">' + ch.items.map((it, i) => cardHTML(Object.assign({ ch: ch }, it), i)).join("") + "</div>" +
+    "</section>").join("");
+}
+
+/* ========== 导航 / 索引 ========== */
+function renderNav() {
+  $("#nav").innerHTML = '<div class="nav-h">章节目录</div>' +
+    N4_DATA.chapters.map(ch =>
+      '<a class="nav-item" href="#' + ch.id + '" data-ch="' + ch.id + '"><span class="no">' + ch.no + '</span><span class="nav-txt">' + esc(ch.title) +
+      '<span class="nav-sub">' + esc(ch.subtitle) + '</span></span><span class="cnt">' + ch.items.length + "</span></a>").join("") +
+    '<a class="nav-item" href="#index" data-ch="index"><span class="no">⇣</span><span class="nav-txt">速查索引<span class="nav-sub">全部句型一览</span></span><span class="cnt">162</span></a>' +
+    '<a class="nav-item" href="#review" data-ch="review"><span class="no">★</span><span class="nav-txt">复习区<span class="nav-sub">闪卡 + 40 题自测</span></span><span class="cnt">★</span></a>';
+}
+function renderIndex() {
+  $("#idxWrap").innerHTML = N4_DATA.chapters.map(ch =>
+    '<div class="idx-group"><h4>' + ch.no + " " + esc(ch.title) + "</h4>" +
+    ch.items.map(it => '<a href="#' + it.id + '">' + esc(it.p) + "<i>" + esc(it.m) + "</i></a>").join("") + "</div>").join("");
+}
+function setupScrollSpy() {
+  const links = $$(".nav-item[data-ch]");
+  if (!("IntersectionObserver" in window)) return;
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) links.forEach(l => l.classList.toggle("on", l.dataset.ch === en.target.id));
+    });
+  }, { rootMargin: "-80px 0px -70% 0px", threshold: 0 });
+  $$(".chapter, #review, #index").forEach(s => obs.observe(s));
+}
+
+/* ========== 搜索 / 筛选 ========== */
+function applyFilter() {
+  const q = $("#q").value.trim().toLowerCase();
+  let shown = 0;
+  N4_DATA.chapters.forEach(ch => {
+    let cShown = 0;
+    ch.items.forEach(it => {
+      const card = document.getElementById(it.id);
+      if (!card) return;
+      const text = (it.p + " " + it.m + " " + it.f + " " + it.ex.map(e => e.j + " " + e.z).join(" ") + " " + (it.n || "")).toLowerCase();
+      let ok = !q || text.indexOf(q) >= 0;
+      if (ok && state.starOnly) ok = it.star === 1;
+      if (ok && state.unmemOnly) ok = !state.mem[it.id];
+      card.classList.toggle("hidden", !ok);
+      if (ok) { cShown++; shown++; }
+    });
+    const sec = document.getElementById(ch.id);
+    if (sec) sec.classList.toggle("hidden", cShown === 0);
+  });
+  $("#noResult").style.display = shown === 0 ? "block" : "none";
+  $("#chapters").style.display = shown === 0 ? "none" : "block";
+}
+
+/* ========== 闪卡 ========== */
+const FC = { pool: [], i: 0 };
+function buildPool() {
+  let pool = state.starOnly ? STARRED.slice() : ALL.slice();
+  if (state.unmemOnly) pool = pool.filter(i => !state.mem[i.id]);
+  FC.pool = pool.length ? pool : STARRED.slice();
+  if (FC.i >= FC.pool.length) FC.i = 0;
+  showCard();
+}
+function showCard() {
+  const it = FC.pool[FC.i];
+  if (!it) return;
+  $("#fcTag").textContent = (state.starOnly ? "必背池 " : state.unmemOnly ? "未掌握池 " : "全部池 ") + FC.pool.length + " 张 · " + (FC.i + 1);
+  $("#fcQ").textContent = it.p;
+  $("#fcF").textContent = "接续：" + it.f;
+  $("#fcA").innerHTML = '<div style="color:var(--ink2);margin-bottom:6px">' + esc(it.m) + "</div>" +
+    it.ex.map(e => '<div class="j">' + esc(e.j.replace(/[【】]/g, "")) + '</div><div class="z">' + esc(e.z) + "</div>").join("") +
+    '<div class="z" style="margin-top:6px">— ' + esc(it.ch.title) + " · " + it.id.toUpperCase() + "</div>";
+  $("#fcA").classList.remove("show");
+  $("#fcShow").textContent = "显示答案";
+}
+function flipCard() {
+  const a = $("#fcA");
+  a.classList.toggle("show");
+  $("#fcShow").textContent = a.classList.contains("show") ? "收起答案" : "显示答案";
+}
+function nextCard(d) { if (!FC.pool.length) return; FC.i = (FC.i + d + FC.pool.length) % FC.pool.length; showCard(); }
+
+/* ========== 自测 ========== */
+const QZ = { list: [], i: 0, right: 0, done: 0, locked: false };
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function startQuiz() {
+  QZ.list = shuffle(N4_DATA.quiz).map(q => {
+    const order = shuffle(q.a.map((_, i) => i));
+    return { q: q.q, opts: order.map(i => q.a[i]), ans: order.indexOf(q.k), z: q.z, e: q.e };
+  });
+  QZ.i = 0; QZ.right = 0; QZ.done = 0; QZ.locked = false;
+  $("#qzTag").textContent = "答对 0 / 0";
+  renderQuiz();
+}
+function renderQuiz() {
+  const q = QZ.list[QZ.i];
+  if (!q) {
+    $("#qzQ").textContent = "🎉 做完了！共 " + QZ.list.length + " 题，答对 " + QZ.right + " 题。";
+    $("#qzOpts").innerHTML = ""; $("#qzFb").classList.remove("show"); $("#qzNext").disabled = true;
+    $("#qzNo").textContent = "完成"; $("#qzBar").style.width = "100%";
+    return;
+  }
+  $("#qzNo").textContent = "第 " + (QZ.i + 1) + " / " + QZ.list.length + " 题";
+  $("#qzScore").textContent = "✓ " + QZ.right + " / " + QZ.done;
+  $("#qzBar").style.width = (QZ.i / QZ.list.length * 100) + "%";
+  $("#qzQ").innerHTML = esc(q.q).replace("____", "<u>　　</u>");
+  $("#qzOpts").innerHTML = q.opts.map((o, i) => '<button class="qz-opt" data-i="' + i + '">' + esc(o) + "</button>").join("");
+  $("#qzFb").classList.remove("show");
+  $("#qzNext").disabled = true;
+  QZ.locked = false;
+}
+function answer(i) {
+  if (QZ.locked) return;
+  QZ.locked = true;
+  const q = QZ.list[QZ.i];
+  $$(".qz-opt").forEach((b, bi) => {
+    b.disabled = true;
+    if (bi === q.ans) b.classList.add("right");
+    else if (bi === i) b.classList.add("wrong");
+  });
+  QZ.done++;
+  if (i === q.ans) QZ.right++;
+  $("#qzFb").innerHTML = '<div class="z">' + (i === q.ans ? "✅ 正确！" : "❌ 正确答案：" + esc(q.opts[q.ans])) + "　" + esc(q.z) + '</div><div class="e">💡 ' + esc(q.e) + "</div>";
+  $("#qzFb").classList.add("show");
+  $("#qzScore").textContent = "✓ " + QZ.right + " / " + QZ.done;
+  $("#qzTag").textContent = "答对 " + QZ.right + " / " + QZ.done;
+  $("#qzNext").disabled = false;
+}
+
+/* ========== 事件 ========== */
+function setAllOpen(open) {
+  state.open = open;
+  state.userToggled = true;
+  $$(".card").forEach(c => c.classList.toggle("open", open));
+  $$("#densitySeg button").forEach(b => b.classList.toggle("on", b.dataset.d === (open ? "open" : "closed")));
+}
+function bind() {
+  document.addEventListener("change", e => {
+    const id = e.target && e.target.dataset ? e.target.dataset.mem : null;
+    if (!id) return;
+    if (e.target.checked) state.mem[id] = 1; else delete state.mem[id];
+    save(); updateProgress();
+    if (state.unmemOnly) applyFilter();
+  });
+  document.addEventListener("click", e => {
+    const top = e.target.closest(".card-top");
+    if (top && !e.target.closest(".ck")) top.parentElement.classList.toggle("open");
+  });
+  let t;
+  $("#q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(applyFilter, 120); });
+  $("#btnStar").addEventListener("click", e => {
+    state.starOnly = !state.starOnly; if (state.starOnly) state.unmemOnly = false;
+    e.currentTarget.classList.toggle("on", state.starOnly);
+    $("#btnUnmem").classList.remove("on");
+    applyFilter(); buildPool();
+    toast(state.starOnly ? "只显示 ⭐ 必背 " + STARRED.length + " 项" : "显示全部 " + TOTAL + " 项");
+  });
+  $("#btnUnmem").addEventListener("click", e => {
+    state.unmemOnly = !state.unmemOnly; if (state.unmemOnly) state.starOnly = false;
+    e.currentTarget.classList.toggle("on", state.unmemOnly);
+    $("#btnStar").classList.remove("on");
+    applyFilter(); buildPool();
+    toast(state.unmemOnly ? "只显示未掌握项" : "显示全部");
+  });
+  $("#btnExpand").addEventListener("click", () => { setAllOpen(!state.open); toast(state.open ? "已全部展开" : "已全部收起"); });
+  $("#btnReset").addEventListener("click", () => {
+    if (!confirm("清空所有「已掌握」勾选？此操作不可撤销。")) return;
+    state.mem = {}; save(); updateProgress(); applyFilter(); toast("进度已清空");
+  });
+  $("#btnZh").addEventListener("click", e => {
+    document.body.classList.toggle("hide-zh");
+    const on = document.body.classList.contains("hide-zh");
+    e.currentTarget.classList.toggle("on", on);
+    toast(on ? "已遮住中文：看日文说出意思" : "已显示中文");
+  });
+  $("#btnFuri").addEventListener("click", e => {
+    state.furi = !state.furi; save();
+    e.currentTarget.classList.toggle("on", state.furi);
+    renderChapters(); renderIndex(); setAllOpen(state.open); applyFilter(); updateProgress(); showCard();
+    toast(state.furi ? "已开启注音（未收录的字不注音）" : "已关闭注音");
+  });
+  $("#btnPrint").addEventListener("click", () => { setAllOpen(true); setTimeout(() => window.print(), 120); });
+  $("#btnReview").addEventListener("click", () => { $("#review").scrollIntoView({ behavior: "smooth" }); });
+  $$("#densitySeg button").forEach(b => b.addEventListener("click", () => setAllOpen(b.dataset.d === "open")));
+  $("#fcShow").addEventListener("click", flipCard);
+  $("#fcPrev").addEventListener("click", () => nextCard(-1));
+  $("#fcNext").addEventListener("click", () => nextCard(1));
+  $("#qzOpts").addEventListener("click", e => { const b = e.target.closest(".qz-opt"); if (b) answer(+b.dataset.i); });
+  $("#qzNext").addEventListener("click", () => { QZ.i++; renderQuiz(); });
+  $("#qzRestart").addEventListener("click", startQuiz);
+  document.addEventListener("keydown", e => {
+    const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+    if (e.key === "/" && !typing) { e.preventDefault(); $("#q").focus(); return; }
+    if (typing) { if (e.key === "Escape") document.activeElement.blur(); return; }
+    const r = $("#review").getBoundingClientRect();
+    if (e.key === " " && r.top < innerHeight) { e.preventDefault(); flipCard(); }
+    if (e.key === "j" || e.key === "J") nextCard(1);
+    if (e.key === "k" || e.key === "K") nextCard(-1);
+  });
+
+  /* ---- 手机底部导航 ---- */
+  const tabbar = $("#tabbar");
+  if (tabbar) {
+    const targets = { conj: "#conj", flash: "#flash", quiz: "#quiz", index: "#index" };
+    tabbar.addEventListener("click", e => {
+      const a = e.target.closest("a[data-tab]");
+      if (!a) return;
+      e.preventDefault();
+      const tab = a.dataset.tab;
+      if (tab === "top") { window.scrollTo({ top: 0, behavior: "smooth" }); }
+      else {
+        const el = document.querySelector(targets[tab]);
+        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 62, behavior: "smooth" });
+      }
+      $$("#tabbar a").forEach(x => x.classList.toggle("on", x === a));
+      clearTimeout(tabbar._t);
+      tabbar._t = setTimeout(() => $$("#tabbar a").forEach(x => x.classList.remove("on")), 1200);
+    });
+    // 滚动时自动高亮（粗略）
+    let st;
+    window.addEventListener("scroll", () => {
+      clearTimeout(st);
+      st = setTimeout(() => {
+        const pts = [["conj", $("#conj")], ["flash", $("#flash")], ["quiz", $("#quiz")], ["index", $("#index")]];
+        const y = window.scrollY + window.innerHeight * 0.4;
+        let cur = null;
+        pts.forEach(([k, el]) => { if (el && el.getBoundingClientRect().top + window.scrollY <= y) cur = k; });
+        if (cur) $$("#tabbar a").forEach(x => x.classList.toggle("on", x.dataset.tab === cur));
+      }, 120);
+    }, { passive: true });
+  }
+
+  /* ---- 手机端闪卡左右滑 ---- */
+  const stage = $(".fc-stage");
+  if (stage) {
+    let sx = 0, sy = 0;
+    stage.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) < 40 || Math.abs(dy) > Math.abs(dx)) return;
+      dx < 0 ? nextCard(1) : nextCard(-1);
+    }, { passive: true });
+  }
+}
+
+/* ========== 启动 ========== */
+load();
+function autoOpen() {
+  // 手机上默认只显示卡面，便于快速翻阅（用户手动切换后不再自动改）
+  if (!state.userToggled && window.matchMedia && window.matchMedia("(max-width:720px)").matches) state.open = false;
+}
+autoOpen();
+renderConj();
+renderNav();
+renderChapters();
+renderIndex();
+setupScrollSpy();
+updateProgress();
+buildPool();
+startQuiz();
+bind();
+$("#btnFuri").classList.toggle("on", state.furi);
+$("#btnZh").classList.toggle("on", false);
+window.addEventListener("resize", () => {
+  const before = state.open;
+  autoOpen();
+  if (before !== state.open) setAllOpen(state.open);
+});
+</script>
+<script>
+/* PWA：仅在 http(s) 下注册 Service Worker（file:// 打开时自动跳过） */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
